@@ -25,13 +25,41 @@ def _t(lang: Optional[dict], key: str, default: str) -> str:
     return (lang or {}).get(key, default)
 
 
-def _icon_attr(emoji_id: Optional[str]) -> str:
-    """Only attach a custom-emoji icon when PREMIUM_EMOJI is on — same
-    switch that controls the <emoji id="..."> tags in string.yml, so
-    text emoji and button emoji turn on/off together from one place."""
-    if emoji_id and config.PREMIUM_EMOJI:
-        return f' icon_custom_emoji_id="{emoji_id}"'
-    return ""
+# Custom-emoji id -> plain fallback emoji (same ids/alts already used across
+# string.yml, where this exact <emoji id="..."> mechanism is confirmed working).
+_EMOJI_ALT = {
+    "5933749305155260825": "🎧",
+    "5926907555396718571": "🔥",
+    "5407085262675138025": "🌙",
+    "5929509352095354418": "🎺",
+    "5927022501606460935": "🚫",
+    "5084979757905347540": "✅",
+    "5134202243486057363": "💫",
+    "5219834485389927168": "✨",
+    "5958472661624426340": "📱",
+    "5926991217064676693": "🦋",
+    "5116116063188157350": "🥷",
+    "5134183530313548836": "🧪",
+    "5929229483436412274": "⚙",
+    "5926941352494370375": "📎",
+    "5206587423269593472": "🌈",
+    "5122933683820430249": "❌",
+    "5933723668495470258": "💬",
+}
+
+
+def _emoji_prefix(emoji_id: Optional[str]) -> str:
+    """Inline custom emoji for a button LABEL (not an icon attribute).
+    Uses the same <emoji id="..."> tag the rich-message text already
+    renders correctly with, gated by the same config.PREMIUM_EMOJI
+    switch as string.yml — so text emoji and button emoji turn on/off
+    together from one place."""
+    if not emoji_id:
+        return ""
+    alt = _EMOJI_ALT.get(emoji_id, "•")
+    if config.PREMIUM_EMOJI:
+        return f'<emoji id="{emoji_id}">{alt}</emoji> '
+    return f"{alt} "
 
 
 def _tg_btn(
@@ -41,10 +69,10 @@ def _tg_btn(
     emoji_id: Optional[str] = None,
 ) -> str:
     style_attr = f' style="{style}"' if style else ""
-    icon_attr = _icon_attr(emoji_id)
+    label = _emoji_prefix(emoji_id) + text
     return (
-        f'<tg-button type="callback_data"{style_attr}{icon_attr} '
-        f'data="{callback_data}">{text}</tg-button>'
+        f'<tg-button type="callback_data"{style_attr} '
+        f'data="{callback_data}">{label}</tg-button>'
     )
 
 
@@ -54,12 +82,12 @@ def _url_btn(
     style: Optional[str] = None,
     emoji_id: Optional[str] = None,
 ) -> str:
-    """Rich-message URL button with optional custom emoji icon."""
+    """Rich-message URL button with an inline custom emoji in its label."""
     style_attr = f' style="{style}"' if style else ""
-    icon_attr = _icon_attr(emoji_id)
+    label = _emoji_prefix(emoji_id) + text
     return (
-        f'<tg-button type="url"{style_attr}{icon_attr} '
-        f'url="{url}">{text}</tg-button>'
+        f'<tg-button type="url"{style_attr} '
+        f'url="{url}">{label}</tg-button>'
     )
 
 
@@ -328,3 +356,4 @@ def language_kb(
         html += _row(_tg_btn(_lbl(lang, "btn_home", "⌯ ʜᴏᴍᴇ ⌯"), "go_back", random_style(), "5084979757905347540"))
     html += _row(_tg_btn(_lbl(lang, "btn_close", "⌯ ᴄʟᴏsᴇ ⌯"), "close_help", "danger", "5122933683820430249"))
     return html
+    
