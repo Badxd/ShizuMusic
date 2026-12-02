@@ -18,11 +18,20 @@ from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 import config
 from ShizuMusic.utils.db import is_thumbnail_enabled
 from ShizuMusic.utils.formatters import progress_bar
-from richgram import rich_esc
+from nextgram import rich_esc
 
 
 def _t(lang: Optional[dict], key: str, default: str) -> str:
     return (lang or {}).get(key, default)
+
+
+def _icon_attr(emoji_id: Optional[str]) -> str:
+    """Only attach a custom-emoji icon when PREMIUM_EMOJI is on — same
+    switch that controls the <emoji id="..."> tags in string.yml, so
+    text emoji and button emoji turn on/off together from one place."""
+    if emoji_id and config.PREMIUM_EMOJI:
+        return f' icon_custom_emoji_id="{emoji_id}"'
+    return ""
 
 
 def _tg_btn(
@@ -32,7 +41,7 @@ def _tg_btn(
     emoji_id: Optional[str] = None,
 ) -> str:
     style_attr = f' style="{style}"' if style else ""
-    icon_attr = f' icon_custom_emoji_id="{emoji_id}"' if emoji_id else ""
+    icon_attr = _icon_attr(emoji_id)
     return (
         f'<tg-button type="callback_data"{style_attr}{icon_attr} '
         f'data="{callback_data}">{text}</tg-button>'
@@ -47,7 +56,7 @@ def _url_btn(
 ) -> str:
     """Rich-message URL button with optional custom emoji icon."""
     style_attr = f' style="{style}"' if style else ""
-    icon_attr = f' icon_custom_emoji_id="{emoji_id}"' if emoji_id else ""
+    icon_attr = _icon_attr(emoji_id)
     return (
         f'<tg-button type="url"{style_attr}{icon_attr} '
         f'url="{url}">{text}</tg-button>'
