@@ -1,23 +1,18 @@
-
 FROM python:3.10-slim
 
-ENV DEBIAN_FRONTEND=noninteractive
-ENV DENO_INSTALL="/root/.deno"
-ENV PATH="${DENO_INSTALL}/bin:/usr/bin:/usr/local/bin:${PATH}"
-
-RUN apt-get update && \
+RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
     build-essential \
     ffmpeg \
     unzip \
     curl \
     git && \
-    ffmpeg -version && \
-    ffprobe -version && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    curl -fsSL https://deno.land/install.sh | sh
 
-RUN curl -fsSL https://deno.land/install.sh | sh
+ENV DENO_INSTALL="/root/.deno"
+ENV PATH="${DENO_INSTALL}/bin:${PATH}"
 
 WORKDIR /app
 
