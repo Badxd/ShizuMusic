@@ -25,8 +25,7 @@ def _t(lang: Optional[dict], key: str, default: str) -> str:
     return (lang or {}).get(key, default)
 
 
-# Custom-emoji id -> plain fallback emoji (same ids/alts already used across
-# string.yml, where this exact <emoji id="..."> mechanism is confirmed working).
+# Custom-emoji id -> plain fallback emoji
 _EMOJI_ALT = {
     "5933749305155260825": "🎧",
     "5926907555396718571": "🔥",
@@ -48,18 +47,41 @@ _EMOJI_ALT = {
 }
 
 
-def _emoji_prefix(emoji_id: Optional[str]) -> str:
-    """Inline custom emoji for a button LABEL (not an icon attribute).
-    Uses the same <emoji id="..."> tag the rich-message text already
-    renders correctly with, gated by the same config.PREMIUM_EMOJI
-    switch as string.yml — so text emoji and button emoji turn on/off
-    together from one place."""
-    if not emoji_id:
-        return ""
+def _e(emoji_id: str) -> str:
+    """Return the rendered premium (or plain) emoji string — no trailing space."""
     alt = _EMOJI_ALT.get(emoji_id, "•")
     if config.PREMIUM_EMOJI:
-        return f'<emoji id="{emoji_id}">{alt}</emoji> '
-    return f"{alt} "
+        return f'<emoji id="{emoji_id}">{alt}</emoji>'
+    return alt
+
+
+def _emoji_prefix(emoji_id: Optional[str]) -> str:
+    """Front emoji + space for button labels."""
+    if not emoji_id:
+        return ""
+    return _e(emoji_id) + " "
+
+
+def _emoji_suffix(emoji_id: Optional[str]) -> str:
+    """Space + back emoji for button labels."""
+    if not emoji_id:
+        return ""
+    return " " + _e(emoji_id)
+
+
+def _wrap(text: str, emoji_id: Optional[str], suffix_id: Optional[str] = None) -> str:
+    """Wrap text with front emoji and back emoji.
+    suffix_id defaults to same as emoji_id when not given (same emoji both sides).
+    Pass suffix_id='' to skip the suffix explicitly."""
+    front = _emoji_prefix(emoji_id)
+    if suffix_id is None:
+        # same emoji on both sides
+        back = _emoji_suffix(emoji_id)
+    elif suffix_id == "":
+        back = ""
+    else:
+        back = _emoji_suffix(suffix_id)
+    return front + text + back
 
 
 def _tg_btn(
@@ -67,9 +89,10 @@ def _tg_btn(
     callback_data: str,
     style: Optional[str] = None,
     emoji_id: Optional[str] = None,
+    suffix_id: Optional[str] = None,
 ) -> str:
     style_attr = f' style="{style}"' if style else ""
-    label = _emoji_prefix(emoji_id) + text
+    label = _wrap(text, emoji_id, suffix_id)
     return (
         f'<tg-button type="callback_data"{style_attr} '
         f'data="{callback_data}">{label}</tg-button>'
@@ -81,10 +104,11 @@ def _url_btn(
     url: str,
     style: Optional[str] = None,
     emoji_id: Optional[str] = None,
+    suffix_id: Optional[str] = None,
 ) -> str:
-    """Rich-message URL button with an inline custom emoji in its label."""
+    """Rich-message URL button with front+back inline custom emoji in label."""
     style_attr = f' style="{style}"' if style else ""
-    label = _emoji_prefix(emoji_id) + text
+    label = _wrap(text, emoji_id, suffix_id)
     return (
         f'<tg-button type="url"{style_attr} '
         f'url="{url}">{label}</tg-button>'
@@ -130,7 +154,7 @@ def _row(*buttons: str) -> str:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# PLAYER CONTROLS  (now-playing message + /seek result)
+# PLAYER CONTROLS
 # ═════════════════════════════════════════════════════════════════════════════
 def player_controls_kb(
     elapsed: float,
@@ -220,9 +244,13 @@ def support_kb(lang: Optional[dict] = None) -> str:
 
 
 def repo_kb(source_url: str, lang: Optional[dict] = None) -> str:
+    # source button: double premium emoji (same emoji front and back — butterfly 🦋)
+    source_label = _lbl(lang, "btn_source", "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ")
+    source_btn = _url_btn(source_label, source_url, random_style(), "5926991217064676693")
+
     return (
         _row(
-            _url_btn(_lbl(lang, "btn_source", "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ"), source_url, random_style(), "5926991217064676693"),
+            source_btn,
             _url_btn(_lbl(lang, "btn_fork", "ғᴏʀᴋ"), source_url, random_style(), "5219834485389927168"),
         )
         + _row(
@@ -265,7 +293,8 @@ def start_private_kb(lang: Optional[dict] = None) -> str:
         + _row(_tg_btn(_lbl(lang, "btn_help", "ʜᴇʟᴘ & ᴄᴏᴍᴍᴀɴᴅs"), "show_help", random_style(), "5219834485389927168"))
         + _row(
             _url_btn(_lbl(lang, "btn_owner", "ᴏᴡɴᴇʀ"), f"tg://user?id={config.OWNER_ID}", random_style(), "5116116063188157350"),
-            _url_btn(_lbl(lang, "btn_source_short", "sᴏᴜʀᴄᴇ"), "https://github.com/Badmunda05/ShizuMusic/fork", random_style(), "5926991217064676693"),
+            # source short: double premium emoji (butterfly both sides)
+            _url_btn(_lbl(lang, "btn_source_short", "sᴏᴜʀᴄᴇ"), "https://github.com/Badmunda05/ShizuMusic/fork", random_style(), "5926991217064676693", "5926991217064676693"),
         )
         + _row(_tg_btn(_lbl(lang, "btn_language", "ʟᴀɴɢᴜᴀɢᴇ"), "show_lang", random_style(), "5206587423269593472"))
     )
@@ -345,7 +374,9 @@ def language_kb(
             rich_esc(f"✓ {name}" if code == current else name),
             f"setlang:{code}",
             random_style(),
-            "5084979757905347540" if code == current else None,
+            # selected language: rainbow emoji both sides; others: single rainbow front only
+            "5206587423269593472",
+            "5206587423269593472" if code == current else "",
         )
         for code, name in languages_present.items()
     ]
@@ -356,4 +387,3 @@ def language_kb(
         html += _row(_tg_btn(_lbl(lang, "btn_home", "⌯ ʜᴏᴍᴇ ⌯"), "go_back", random_style(), "5084979757905347540"))
     html += _row(_tg_btn(_lbl(lang, "btn_close", "⌯ ᴄʟᴏsᴇ ⌯"), "close_help", "danger", "5122933683820430249"))
     return html
-    
