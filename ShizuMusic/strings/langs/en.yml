@@ -137,19 +137,19 @@ repo_title: "<emoji id=\"5926991217064676693\">🦋</emoji> sʜɪᴢᴜᴍᴜsɪ
 repo_note:  "<emoji id=\"5219834485389927168\">✨</emoji> ɢɪᴛʜᴜʙ ʀᴇᴘᴏ — ғᴇᴇʟ ғʀᴇᴇ ᴛᴏ ʜɪᴛ ⭐ ᴏɴ ɢɪᴛʜᴜʙ!"
 
 # ── button labels (utils/buttons.py) ───────────────────────────────────────────
-btn_skip:      "⌯ sᴋɪᴘ ⌯"
-btn_clear:     "⌯ ᴄʟᴇᴀʀ ⌯"
-btn_support:   "🍬 sᴜᴘᴘᴏʀᴛ 🍬"
-btn_updates:   "🍹 ᴜᴘᴅᴀᴛᴇs 🍹"
-btn_source:    "🍡 sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ 🍡"
-btn_fork:      "🔱 ғᴏʀᴋ 🔱"
-btn_close:     "⌯ ᴄʟᴏsᴇ ⌯"
-btn_back:      "⌯ ʙᴀᴄᴋ ⌯"
-btn_home:      "⌯ ʜᴏᴍᴇ ⌯"
-btn_make_admin: "⚡ ᴍᴀᴋᴇ ᴍᴇ ᴀᴅᴍɪɴ ⚡"
-btn_add_me:    "⛩️ ᴧᴅᴅ мᴇ ʙᴧʙʏ ⛩️"
-btn_help:      "🏩 ʜᴇʟᴘ & ᴄᴏᴍᴍᴀɴᴅs 🏩"
-btn_owner:     "🫧 ᴏᴡɴᴇʀ 🫧"
+btn_skip:      " sᴋɪᴘ "
+btn_clear:     " ᴄʟᴇᴀʀ "
+btn_support:   " sᴜᴘᴘᴏʀᴛ "
+btn_updates:   " ᴜᴘᴅᴀᴛᴇs "
+btn_source:    " sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ "
+btn_fork:      " ғᴏʀᴋ "
+btn_close:     " ᴄʟᴏsᴇ "
+btn_back:      " ʙᴀᴄᴋ "
+btn_home:      " ʜᴏᴍᴇ "
+btn_make_admin: " ᴍᴀᴋᴇ ᴍᴇ ᴀᴅᴍɪɴ "
+btn_add_me:    " ᴧᴅᴅ мᴇ ʙᴧʙʏ "
+btn_help:      " ʜᴇʟᴘ & ᴄᴏᴍᴍᴀɴᴅs "
+btn_owner:     " ᴏᴡɴᴇʀ "
 
 # ── /ping ──────────────────────────────────────────────────────────────────────
 ping_pinging: "<emoji id=\"5134183530313548836\">🧪</emoji> {0} ɪs ᴘɪɴɢɪɴɢ..."
@@ -441,12 +441,12 @@ help_categories:
 lang_title: "<emoji id=\"5206587423269593472\">🌈</emoji> ʟᴀɴɢᴜᴀɢᴇ"
 
 # ── more button labels ───────────────────────────────────────────────────────
-btn_source_short: "🍡 sᴏᴜʀᴄᴇ 🍡"
-btn_language:     "🌐 ʟᴀɴɢᴜᴀɢᴇ"
-btn_thumb_on:     "🖼 ᴛʜᴜᴍʙ | ᴏɴ"
-btn_thumb_off:    "🖼 ᴛʜᴜᴍʙ | ᴏғғ"
-pill_support:     "🍬 sᴜᴘᴘᴏʀᴛ"
-pill_updates:     "🍹 ᴜᴘᴅᴀᴛᴇs"
+btn_source_short: " sᴏᴜʀᴄᴇ "
+btn_language:     " ʟᴀɴɢᴜᴀɢᴇ"
+btn_thumb_on:     " ᴛʜᴜᴍʙ | ᴏɴ"
+btn_thumb_off:    " ᴛʜᴜᴍʙ | ᴏғғ"
+pill_support:     " sᴜᴘᴘᴏʀᴛ"
+pill_updates:     " ᴜᴘᴅᴀᴛᴇs"
 
 # ── help menu grid labels ────────────────────────────────────────────────────
 help_btn_admin:    "ᴧᴅᴍɪɴ"
