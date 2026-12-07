@@ -244,10 +244,14 @@ def support_kb(lang: Optional[dict] = None) -> str:
 
 
 def repo_kb(source_url: str, lang: Optional[dict] = None) -> str:
-    # source button: double premium emoji (same emoji front and back — butterfly 🦋)
-    source_label = _lbl(lang, "btn_source", "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ")
-    source_btn = _url_btn(source_label, source_url, random_style(), "5926991217064676693")
-
+    # source button: double premium emoji (butterfly 🦋 both sides)
+    source_btn = _url_btn(
+        _lbl(lang, "btn_source", "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ"),
+        source_url,
+        random_style(),
+        "5926991217064676693",
+        "5926991217064676693",
+    )
     return (
         _row(
             source_btn,
@@ -293,7 +297,7 @@ def start_private_kb(lang: Optional[dict] = None) -> str:
         + _row(_tg_btn(_lbl(lang, "btn_help", "ʜᴇʟᴘ & ᴄᴏᴍᴍᴀɴᴅs"), "show_help", random_style(), "5219834485389927168"))
         + _row(
             _url_btn(_lbl(lang, "btn_owner", "ᴏᴡɴᴇʀ"), f"tg://user?id={config.OWNER_ID}", random_style(), "5116116063188157350"),
-            # source short: double premium emoji (butterfly both sides)
+            # source short: double premium emoji (butterfly 🦋 both sides)
             _url_btn(_lbl(lang, "btn_source_short", "sᴏᴜʀᴄᴇ"), "https://github.com/Badmunda05/ShizuMusic/fork", random_style(), "5926991217064676693", "5926991217064676693"),
         )
         + _row(_tg_btn(_lbl(lang, "btn_language", "ʟᴀɴɢᴜᴀɢᴇ"), "show_lang", random_style(), "5206587423269593472"))
@@ -374,7 +378,7 @@ def language_kb(
             rich_esc(f"✓ {name}" if code == current else name),
             f"setlang:{code}",
             random_style(),
-            # selected language: rainbow emoji both sides; others: single rainbow front only
+            # selected language: rainbow 🌈 both sides; others: rainbow front only
             "5206587423269593472",
             "5206587423269593472" if code == current else "",
         )
