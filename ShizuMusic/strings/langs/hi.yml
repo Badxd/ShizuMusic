@@ -289,7 +289,7 @@ kv_id: "आईडी"
 
 # ── onboarding (private /start & help "go back") ───────────────────────────────
 onboarding_greeting: "<p>❍ नमस्ते <a href='tg://user?id={0}'>{1}</a>, स्वागत है! 🎶</p>"
-onboarding_intro: "<p>मैं <b>{0}</b> हूं — कुछ शानदार फ़ीचर्स वाला एक तेज़ और दमदार टेलीग्राम म्यूज़िक प्लेयर बॉट।</p>"
+onboarding_intro: "<p><emoji id=\"5891249688933305846\">🎵</emoji> मैं <b>{0}</b> <emoji id=\"5891249688933305846\">🎵</emoji> हूं — कुछ शानदार फ़ीचर्स वाला एक तेज़ और दमदार टेलीग्राम म्यूज़िक प्लेयर बॉट।</p>"
 onboarding_features_heading: "✦ मुख्य फ़ीचर्स ✦"
 onboarding_features_rows:
   - ["🎵 स्ट्रीमिंग", "वॉइस चैट में ऑडियो और वीडियो चलाएं"]
@@ -299,7 +299,7 @@ onboarding_features_rows:
 onboarding_features_headers: ["फ़ीचर", "विवरण"]
 onboarding_why_heading: "✧ इसे क्यों चुनें? ✧"
 onboarding_why_body: "<p>⭐ आसान स्लैश कमांड्स, कोई सेटअप नहीं चाहिए।</p><p>🎧 साफ़, कम-लैग स्ट्रीमिंग।</p><p>❍ सभी कमांड्स के लिए नीचे हेल्प पर क्लिक करें।</p>"
-onboarding_powered_by: "पावर्ड बाय » <a href='https://t.me/PBXCHATS'>शिज़ु-म्यूज़िक™</a>"
+onboarding_powered_by: "<emoji id=\"5915480455603295660\">🎶</emoji> पावर्ड बाय » <a href='https://t.me/PBXCHATS'>शिज़ु-म्यूज़िक™</a>"
 
 # ── /start in a group ───────────────────────────────────────────────────────────
 group_thanks_title: "❍ नमस्ते {0}, यह है {1}"

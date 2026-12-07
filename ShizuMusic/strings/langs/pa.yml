@@ -289,7 +289,7 @@ kv_id: "ਆਈਡੀ"
 
 # ── onboarding (private /start & help "go back") ───────────────────────────────
 onboarding_greeting: "<p>❍ ਸਤ ਸ੍ਰੀ ਅਕਾਲ <a href='tg://user?id={0}'>{1}</a>, ਜੀ ਆਇਆਂ ਨੂੰ! 🎶</p>"
-onboarding_intro: "<p>ਮੈਂ <b>{0}</b> ਹਾਂ — ਕੁਝ ਸ਼ਾਨਦਾਰ ਫੀਚਰਾਂ ਵਾਲਾ ਇੱਕ ਤੇਜ਼ ਅਤੇ ਤਕੜਾ ਟੈਲੀਗ੍ਰਾਮ ਮਿਊਜ਼ਿਕ ਪਲੇਅਰ ਬੋਟ।</p>"
+onboarding_intro: "<p><emoji id=\"5891249688933305846\">🎵</emoji> ਮੈਂ <b>{0}</b> <emoji id=\"5891249688933305846\">🎵</emoji> ਹਾਂ — ਕੁਝ ਸ਼ਾਨਦਾਰ ਫੀਚਰਾਂ ਵਾਲਾ ਇੱਕ ਤੇਜ਼ ਅਤੇ ਤਕੜਾ ਟੈਲੀਗ੍ਰਾਮ ਮਿਊਜ਼ਿਕ ਪਲੇਅਰ ਬੋਟ।</p>"
 onboarding_features_heading: "✦ ਮੁੱਖ ਫੀਚਰ ✦"
 onboarding_features_rows:
   - ["🎵 ਸਟ੍ਰੀਮਿੰਗ", "ਵੌਇਸ ਚੈਟ ਵਿੱਚ ਆਡੀਓ ਅਤੇ ਵੀਡੀਓ ਚਲਾਓ"]
@@ -299,7 +299,7 @@ onboarding_features_rows:
 onboarding_features_headers: ["ਫੀਚਰ", "ਵੇਰਵਾ"]
 onboarding_why_heading: "✧ ਇਹ ਕਿਉਂ ਚੁਣੋ? ✧"
 onboarding_why_body: "<p>⭐ ਆਸਾਨ ਸਲੈਸ਼ ਕਮਾਂਡਸ, ਕੋਈ ਸੈੱਟਅੱਪ ਦੀ ਲੋੜ ਨਹੀਂ।</p><p>🎧 ਸਾਫ਼, ਘੱਟ-ਲੈਗ ਸਟ੍ਰੀਮਿੰਗ।</p><p>❍ ਸਾਰੀਆਂ ਕਮਾਂਡਾਂ ਲਈ ਹੇਠਾਂ ਹੈਲਪ ‘ਤੇ ਕਲਿੱਕ ਕਰੋ।</p>"
-onboarding_powered_by: "ਪਾਵਰਡ ਬਾਏ » <a href='https://t.me/PBXCHATS'>ਸ਼ਿਜ਼ੂ-ਮਿਊਜ਼ਿਕ™</a>"
+onboarding_powered_by: "<emoji id=\"5915480455603295660\">🎶</emoji> ਪਾਵਰਡ ਬਾਏ » <a href='https://t.me/PBXCHATS'>ਸ਼ਿਜ਼ੂ-ਮਿਊਜ਼ਿਕ™</a>"
 
 # ── /start in a group ───────────────────────────────────────────────────────────
 group_thanks_title: "❍ ਸਤ ਸ੍ਰੀ ਅਕਾਲ {0}, ਇਹ ਹੈ {1}"

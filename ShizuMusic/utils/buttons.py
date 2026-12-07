@@ -108,6 +108,14 @@ _EMOJI_ALT = {
     "5771868281212245617": "📢",
     # PLAYLIST
     "5843862283964390528": "🔖",
+    # EXTRA IDs used in yml strings
+    "5274099962655816924": "❗",   # alert / siren
+    "5992453811510186287": "❤️",   # heart / support
+    "5963213811597970978": "🎁",   # gift / added to queue
+    "5886366951067883092": "💤",   # sleep / empty queue
+    "5877318502947229960": "💻",   # laptop / downloading
+    "5924719252379537729": "🤔",   # thinking / dupe
+    "5778550614669660455": "⏲",   # clock / cooldown
     # SKIP / MUSIC (legacy ids kept for compat)
     "5929509352095354418": "🎺",
     "5926941352494370375": "📎",
