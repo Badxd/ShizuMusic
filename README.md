@@ -1,246 +1,224 @@
-<h1 align="center">
-  <br>
-  <a href="https://github.com/TheSpeedX/TBomb"><img src="https://i.ibb.co/F4HBKqm/TBomb.png" alt="TBomb"></a>
-  <br>
-  TBomb v2.1b
-  <br>
-</h1>
+# 🎵 ShizuMusic
+<div align="center">
 
+<img src="https://files.catbox.moe/f084wg.png" alt="ShizuMusic" width="100%">
 
-<p align="center">A free and open-source SMS/Call bombing application</p>
+**First open-source Telegram VC music bot.**
+Fast • Smooth • Powerful — runs on Render, Koyeb, Railway, Heroku, Voroa & any VPS.
 
-## Announcement
+Powered by [Pyrogram](https://github.com/pyrogram/pyrogram), [Py-TgCalls](https://github.com/pytgcalls/pytgcalls) & [Richgram](https://github.com/Badmunda05/nextgram)
 
-**Important Notice:**  
-Due to a combination of low-quality contributions, spam pull requests/issues, and my shift towards exploring new projects, I’ve made the decision to archive this repository. This project has been one of my greatest side projects, and I am deeply grateful for all the support it received. However, maintaining it has become increasingly difficult (special thanks to [@0n1cOn3](https://github.com/0n1cOn3) for handling spammy PRs), and I no longer have the capacity to continue contributing to it.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pyrogram](https://img.shields.io/badge/Pyrogram-2.x-00BFFF?style=flat-square)
+![PyTgCalls](https://img.shields.io/badge/Py--TgCalls-VC-6A5ACD?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-The repository will remain usable via GitHub and PyPI, but I will not be adding new features or making updates. Thank you to everyone who has used and contributed to TBomb, and I wish you all the best.
-
-**The repository will be archived, and no further contributions will be accepted.**
-
-You can still install and use the tool via Git or PyPI, but please be aware that I will not be maintaining it moving forward.
+</div>
 
 ---
-## NOTES:
 
+## ✨ Features
 
-> **Due to the overuse of script, a bunch of APIs have been taken offline. It is okay if you do not receive all the messages.**
+- 🎵 High quality VC audio & video streaming
+- 🔁 Queue system with auto-play
+- ⏯ Pause, resume, skip, stop & seek controls
+- 🎚 Speed and bass boost effects
+- 📂 Personal playlists
+- 📡 Channel play
+- 🌐 Multi-language (English, Hindi, Punjabi)
+- 🔒 Admin-only controls, owner block lists & broadcast
 
-> **Termux version from Play Store is not supported since 2019, please use the latest version from F-Droid Store!**
+---
 
+## 🚀 Deploy
 
-- The application requires active internet connection to contact the APIs
-- You would not be charged for any SMS/calls dispatched as a consequence of this script
-- For best performance, use single thread with considerable delay time
-- Always ensure that you are using the latest version of TBomb and have Python 3
-- This application must not be used to cause harm/discomfort/trouble to others
-- By using this, you agree that you cannot hold the contributors responsible for any misuse
+<div align="center">
 
-## Compatibility
-Check your Python version by typing in
-```shell script
-$ python --version
-```
-If you get the following
-```shell script
-Python 3.8.3
-```
-or any version greater than or equal to 3.4, this script has been tested and confirmed to be supported. For obsolete versions of Python (eg 2.7), use discretion while executing the script as it has not been tested there.
+[![Heroku](https://img.shields.io/badge/Deploy-Heroku-430098?style=for-the-badge&logo=heroku&logoColor=white)](https://dashboard.heroku.com/new?template=https://github.com/Badmunda05/ShizuMusic)
+[![Koyeb](https://img.shields.io/badge/Deploy-Koyeb-121212?style=for-the-badge&logo=koyeb&logoColor=white)](https://app.koyeb.com/deploy?type=git&repository=github.com/Badmunda05/ShizuMusic&branch=main&name=shizumusic)
+[![Render](https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com/deploy?repo=https://github.com/Badmunda05/ShizuMusic)
+[![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://railway.app/new/template?template=https://github.com/Badmunda05/ShizuMusic)
 
-## Features
+</div>
 
-- Over 15 integrated messaging and calling APIs included with JSON
-- Unlimited (with abuse protection) and super-fast bombing with multithreading
-- Possibility of international API support (APIs are offline)
-- Flexible with addition of newer APIs with the help of JSON documents
-- Actively supported by the developers with frequent updates and bug-fixes
-- Intuitive auto-update feature and notification fetch feature included
-- Recently made free and open-source for community contributions
-- Modular codebase and snippets can be easily embedded in other program
+### ☁️ Voroa ([app.getvoroa.com](https://app.getvoroa.com/))
 
+Voroa deploys straight from GitHub and uses this repo's `Dockerfile` automatically — no extra config file needed.
 
-## Usage:
+1. Fork this repo, then in Voroa connect GitHub → **New service** → pick the repo & branch.
+2. Service type: **Background worker** (or Web service — the built-in health server binds `0.0.0.0:$PORT` so both work).
+3. **Environment → paste `.env`** — copy everything from `sample.env` and fill in your values *before* the first deploy.
+4. Deploy. Logs show up in the Voroa dashboard.
 
-### Install by PIP (Recommended)
+### 🖥️ VPS (Ubuntu 20.04+ / Debian 11+)
 
-Before continuing make sure following requirements are satisfied:
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y python3 python3-pip git ffmpeg screen
 
-- Python version greater than or equal to 3.4 is installed
-- pip is installed for Python 3
-
-Install `tbomb` package by running:
-
-```shell script
-pip3 install tbomb
-```
-
-Run TBomb by just typing:
-```shell script
-tbomb
-```
-
-### Install from GIT
-
-#### NOTE 
-
-Git installation methods are not universal and are likely to differ between distributions so installing Git as per the given instructions below may not work. Please check out how to install Git for your Linux distribution [here](https://git-scm.com/). Commands below provide instructions for Debian-based systems.
-
->Running `TBomb.sh` as sudo miscofigures files ownership. It is recommended not to run it as sudo
-
-Run these commands to clone and run TBomb.
-
-#### For Termux
-
-To use the bomber type the following commands in Termux:
-```shell script
-pkg install git -y 
-pkg install python -y 
-git clone https://github.com/TheSpeedX/TBomb.git
-cd TBomb
-./TBomb.sh
-```
-
-#### For iSH
-
-To use the application, type in the following commands in iSH.
-```shell script
-apk add git
-apk add python3
-apk add py3-pip
-apk add ruby
-gem install toilet
-git clone https://github.com/TheSpeedX/TBomb.git
-cd TBomb
+git clone https://github.com/Badmunda05/ShizuMusic
+cd ShizuMusic
 pip3 install -r requirements.txt
-chmod +x TBomb.sh
-./TBomb.sh
+
+nano .env                      # fill in the variables below
+screen -S shizu                # keep it running after closing terminal
+python3 -m ShizuMusic          # detach: Ctrl+A then D
 ```
 
-#### For Debian-based GNU/Linux distributions
+---
 
-To use the application, type in the following commands in GNU/Linux terminal.
-```shell script
-sudo apt install git
-git clone https://github.com/TheSpeedX/TBomb.git
-cd TBomb
-bash TBomb.sh
+## 🔑 Environment Variables
+
+Create a `.env` file in the project root.
+
+### Required
+
+```env
+API_ID=             # my.telegram.org
+API_HASH=           # my.telegram.org
+BOT_TOKEN=          # @BotFather
+OWNER_ID=           # your Telegram user ID
+STRING_SESSION=     # Pyrogram session of the assistant account
+MONGO_DB_URL=       # MongoDB connection string
 ```
 
-#### For MacOS
+### Optional
 
-To use the application, type in the following commands in MacOS terminal:
-
-##### Install via Homebrew
-
-```shell script
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-````
-
-##### Install dependencies:
-
-```shell script
-brew install git
-brew install python3
-sudo easy_install pip
-sudo pip install --upgrade pip
-git clone https://github.com/TheSpeedX/TBomb.git
-cd TBomb
-bash TBomb.sh
+```env
+LOGGER_ID=          # log group/channel ID
+BOT_NAME=           # default: Shizu Music
+BOT_LINK=           # your bot's t.me link
+SUPPORT_GROUP=      # support group link
+UPDATES_CHANNEL=    # updates channel link
+PING_IMG_URL=       # image shown in /ping
+SESSION_NAME=       # default: ShizuMusic
+API_URL=            # your download API base url (optional fallback)
+API_KEY=            # your download API key (optional)
+USE_COOKIES=        # True: cookies first, API fallback | False: API first (default False if API set, else True)
+COOKIES_URL=        # batbin.me cookie links, space separated (for yt-dlp)
+PORT=               # default: 10000 (Render / Koyeb / Voroa set it automatically)
 ```
 
+> ⚙️ Limits like `MAX_DURATION_SECONDS` (30 min), `QUEUE_LIMIT` (20), `COOLDOWN` (10s) and playlist limits are set directly in `config.py`.
 
-##### Missing Tools on MacOS
+| Get this | From |
+|---|---|
+| `API_ID` / `API_HASH` | [my.telegram.org](https://my.telegram.org) |
+| `BOT_TOKEN` | [@BotFather](https://t.me/BotFather) |
+| `STRING_SESSION` | [telegram.tools](https://telegram.tools/session-string-generator#pyrogram) |
+| `MONGO_DB_URL` | [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (free) |
 
-The package `toilet` cannot be installed yet on macOS. But TBomb does still work.
+---
+### 🎧 Playback
 
-### Demonstrative Video:
+| Command | What it does |
+|---|---|
+| `/play <name or link>` | Play audio in VC (or reply to an audio/video file) |
+| `/vplay <name or link>` | Play video in VC |
+| `/playforce <name or link>` | Play now, keep the queue |
+| `/pause` | Pause the stream |
+| `/resume` | Resume the stream |
+| `/skip` | Skip to next song |
+| `/stop` · `/end` | Stop and clear the queue |
+| `/clear` | Clear the queue |
+| `/autoplay` | Auto-play related songs on/off |
+| `/thumbnail on` · `off` | Show or hide the song thumbnail |
 
-- Watch Indian Bombing Method [here](https://youtu.be/9KWkwsr_QGw)  
-- Watch International Bombing Method [here](https://youtu.be/JqsHkyIcnPM).  
+### ⏩ Seek & Effects
 
-## Contributors
+| Command | What it does |
+|---|---|
+| `/seek 30` | Forward 30 seconds |
+| `/seekback 30` | Backward 30 seconds |
+| `/speed 1.5` | Set speed (0.25 – 4.0) |
+| `/speedreset` | Back to normal speed |
+| `/bass 10` | Bass boost (1 – 20 dB) |
+| `/bassoff` | Remove bass boost |
+| `/effecton` · `/effectoff` | Apply effects to all songs / manual mode |
+| `/effects` | Show effect settings |
 
-- Catch **[t0xic0der](https://github.com/t0xic0der)** at https://atlasdoc.netlify.app
-- Check **[Avinash](https://github.com/AvinashReddy3108)** at https://github.com/AvinashReddy3108
-- Mail **[scpketer](https://github.com/scpketer)** at scpketer@protonmail.ch
-- Mail **[0n1cOn3](https://github.com/0n1cOn3)** at 0n1cOn3@gmx.ch
-- Ping **Rieltar** at https://t.me/RieltarReborn
-- Check **[Bishal](https://github.com/kbshal)** at https://github.com/kbshal
+### 📂 Playlists
 
+| Command | What it does |
+|---|---|
+| `/pcreate` | Create a playlist |
+| `/padd` | Add a song to a playlist |
+| `/premove` | Remove a song from a playlist |
+| `/pview` | View your playlists |
+| `/pplay` | Play a playlist |
+| `/pdelete` | Delete a playlist |
 
-### Donators:
+### 📡 Channel
 
-- **[34D30Y](34db0y@protonmail.com)**
-- **SC AMAN**
+| Command | What it does |
+|---|---|
+| `/addchannel` · `/setchannel` | Link a channel for channel play |
+| `/delchannel` · `/removechannel` | Unlink the channel |
+| `/cplay` · `/cvplay` | Play audio / video in the channel VC |
+| `/cpause` `/cresume` `/cskip` `/cstop` | Control the channel stream |
 
-### TODO:
+### ℹ️ General
 
-- [x] Make Code More Readable and Extensible
-- [ ] Add More Mail Spam APIs
-- [ ] Add More SMS Spam APIs
-- [ ] Add More Call Spam APIs
-- [ ] Resolve threading issue in some devices
+| Command | What it does |
+|---|---|
+| `/start` | Start the bot |
+| `/help` | Help menu |
+| `/ping` | Bot status, uptime, RAM & CPU |
+| `/id` | Get chat / user ID |
+| `/language` · `/lang` | Change bot language |
+| `/repo` | Source code |
 
-## FAQ
+### 👑 Owner Only
 
-**Q:** Is there any TBomb Website/App ?
+| Command | What it does |
+|---|---|
+| `/stats` | Bot & database stats |
+| `/speedtest` · `/spt` | Server speed test |
+| `/broadcast` · `/gcast` | Broadcast a message. Flags: `-pin` `-pinloud` `-nogroup` `-user` |
+| `/logger` | Check or toggle logging |
+| `/gblock` · `/gunblock` | Block / unblock a group |
+| `/ublock` · `/uunblock` | Block / unblock a user |
+| `/blocklist` | View blocked chats & users |
+| `/reboot` | Restart the bot |
 
-**A:** There is no official website/app yet.The only official releases of TBomb are published in [Github](https://github.com/TheSpeedX/TBomb) and [PyPi](https://pypi.org/project/tbomb)
-##
-**Q:** Poor Internet Connection Detected:
+---
 
-**A:** Here are a few stuff you can try:
-- Check your connection.
-- Make sure `openssl` is installed.
-- Try to `ping` any remote site/address to be sure.
-- Try to reinstall if nothing works.
-##
-**Q:** Do you support "X" Country?
+## 💬 Community & Support
 
-**A:** Most Countries are supported for SMS and only India for calls. The SMS delivery rate might be different for different countries.
-##
-**Q:** Can you add support for "X" Country?
+<p align="center">
+  <a href="https://t.me/PBXCHATS">
+    <img src="https://img.shields.io/badge/Support_Group-Telegram-0088cc?style=for-the-badge&logo=telegram&logoColor=white" />
+  </a>
+  <a href="https://t.me/PBX_UPDATE">
+    <img src="https://img.shields.io/badge/Updates_Channel-Telegram-6A5ACD?style=for-the-badge&logo=telegram&logoColor=white" />
+  </a>
+  <a href="mailto:munda.bad1322@gmail.com">
+    <img src="https://img.shields.io/badge/Contact-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
+    <a href="https://t.me/Badmundaxd">
+    <img src="https://img.shields.io/badge/Contact_Owner-Telegram-4CAF50?style=for-the-badge&logo=telegram&logoColor=white" />
+  </a>
+  </a>
+</p>
 
-**A:** We do what we can, but we cannot promise. Please stay tuned for future support. If you are ready to help then maybe we can do faster.
-##
-**Q:** Why is the limit so low?
+---
 
-**A:** Due the amount of requests, the APIs can die. To prevent a bigger outtake of TBomb, it has been limited. 
-##
-**Q:** Help, I got the error that the requirements aren't installed, even when the installer has successfully reached the main menu
+## 🙏 Credits
 
-**A:** First, make sure `python3` and `pip3` are installed. 
-- The Easy Method:  
-   `pip3 install tbomb`  
-    Then execute by simply running `tbomb`
-- The Git Method:  
-    Clone the repo and Switch to the TBomb Directory and execute this command:  
-    `pip3 install -r requirements.txt`
-##
-**Q:** Help, It says `command 'tbomb' not found` after installing PIP version!
+- [**Richgram**](https://github.com/Badmunda05/nextgram) — rich message formatting library used for the bot's styled replies.
+- [Pyrogram](https://github.com/pyrogram/pyrogram) — Telegram MTProto framework.
+- [Py-TgCalls](https://github.com/pytgcalls/pytgcalls) — voice chat streaming.
 
-**A:** Try running `sudo pip3 install tbomb`
-##
-**Q:** Help, I can't execute TBomb.sh!
+---
 
-**A:** Run TBomb Directly with `python3 bomber.py`
-##
-**Q:** Should I use VPN? 
+## 📜 License
 
-**A:** No, If you are facing high fail rate as TBomb can fail due the high response time or API restrictions.
-##
-**Q:** How to get protection ?
+Licensed under the [MIT License](LICENSE) © 2026 ShizuMusic™
 
-**A:** Use OTP blockers and activate DND.
-##
-**Q:** Why does it fail?
+<div align="center">
 
-**A:** Due to the overuse of script, a bunch of APIs have been taken offline. It is okay if you do not receive all the messages.
-##
-### Support
+**Made with ❤️ by PBX — ShizuMusic™**
 
-For Queries: [Telegram Group](https://t.me/TBombChat)  
-Contributions, issues, and feature requests are welcome!  
-Give a ★ if you like this project!
+[![Stars](https://img.shields.io/github/stars/Badmunda05/ShizuMusic?style=for-the-badge&color=yellow)](https://github.com/Badmunda05/ShizuMusic/stargazers)
+[![Forks](https://img.shields.io/github/forks/Badmunda05/ShizuMusic?style=for-the-badge&color=blue)](https://github.com/Badmunda05/ShizuMusic/network/members)
 
-<p align="right"> Last FAQ Update: 08.08.2021 </p>
+</div>
