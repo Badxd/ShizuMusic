@@ -39,12 +39,12 @@ autoplay_enabled_note:     "ʙʏ » {0}\nᴡʜᴇɴ ᴛʜᴇ ǫᴜᴇᴜᴇ ᴇ�
 autoplay_disabled_title:   "<emoji id=\"5377377257356537351\">🌙</emoji> ᴀᴜᴛᴏᴘʟᴀʏ ᴅɪsᴀʙʟᴇᴅ"
 autoplay_disabled_note:    "ʙʏ » {0}"
 
-autoplay_unknown_lang_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴜɴᴋɴᴏᴡɴ ʟᴀɴɢᴜᴀɢᴇ"
+autoplay_unknown_lang_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴜɴᴋɴᴏᴡɴ ʟᴀɴɢᴜᴀɢᴇ"
 autoplay_unknown_lang_note:  "ᴀᴠᴀɪʟᴀʙʟᴇ: {0}"
 autoplay_lang_set_title:     "<emoji id=\"5409109841538994759\">🌈</emoji> ᴀᴜᴛᴏᴘʟᴀʏ ʟᴀɴɢᴜᴀɢᴇ"
 autoplay_lang_set_note:      "sᴇᴛ ᴛᴏ » <code>{0}</code>"
 
-autoplay_unknown_mood_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴜɴᴋɴᴏᴡɴ ᴍᴏᴏᴅ"
+autoplay_unknown_mood_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴜɴᴋɴᴏᴡɴ ᴍᴏᴏᴅ"
 autoplay_unknown_mood_note:  "ᴀᴠᴀɪʟᴀʙʟᴇ: {0}"
 autoplay_mood_set_title:     "<emoji id=\"5931621672846103580\">💫</emoji> ᴀᴜᴛᴏᴘʟᴀʏ ᴍᴏᴏᴅ"
 autoplay_mood_set_note:      "sᴇᴛ ᴛᴏ » <code>{0}</code>"
@@ -54,18 +54,18 @@ autoplay_someone: "sᴏᴍᴇᴏɴᴇ"
 # ── /language ──────────────────────────────────────────────────────────────────
 lang_1: "<emoji id=\"5409109841538994759\">🌈</emoji> ᴄʜᴏᴏsᴇ ᴀ ʟᴀɴɢᴜᴀɢᴇ ғᴏʀ ᴛʜɪs ᴄʜᴀᴛ:"
 lang_2: "<emoji id=\"5776375003280838798\">✅</emoji> ʟᴀɴɢᴜᴀɢᴇ ᴜᴘᴅᴀᴛᴇᴅ."
-lang_3: "<emoji id=\"5116508099213001597\">🚨</emoji> sᴏᴍᴇᴛʜɪɴɢ ᴡᴇɴᴛ ᴡʀᴏɴɢ sᴇᴛᴛɪɴɢ ᴛʜᴀᴛ ʟᴀɴɢᴜᴀɢᴇ, ᴋᴇᴘᴛ ᴛʜᴇ ᴏʟᴅ ᴏɴᴇ."
+lang_3: "<emoji id=\"5274099962655816924\">🚨</emoji> sᴏᴍᴇᴛʜɪɴɢ ᴡᴇɴᴛ ᴡʀᴏɴɢ sᴇᴛᴛɪɴɢ ᴛʜᴀᴛ ʟᴀɴɢᴜᴀɢᴇ, ᴋᴇᴘᴛ ᴛʜᴇ ᴏʟᴅ ᴏɴᴇ."
 lang_4: "<emoji id=\"5222108309795908493\">✨</emoji> ᴛʜɪs ɪs ᴀʟʀᴇᴀᴅʏ ᴛʜᴇ ᴄᴜʀʀᴇɴᴛ ʟᴀɴɢᴜᴀɢᴇ."
 lang_5: "<emoji id=\"5391034312759980875\">🥷</emoji> ᴏɴʟʏ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴs ᴄᴀɴ ᴄʜᴀɴɢᴇ ᴛʜᴇ ʟᴀɴɢᴜᴀɢᴇ."
 
 # ── shared / generic (reused across modules) ────────────────────────────────────
 admin_only_title: "<emoji id=\"5391034312759980875\">🥷</emoji> ᴀᴅᴍɪɴ ᴏɴʟʏ"
 admin_only_note:  "ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ɪs ғᴏʀ ɢʀᴏᴜᴘ ᴀᴅᴍɪɴs."
-queue_empty_title: "<emoji id=\"5413390588198265552\">💤</emoji> ǫᴜᴇᴜᴇ ɪs ᴇᴍᴘᴛʏ"
-download_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴅᴏᴡɴʟᴏᴀᴅ ғᴀɪʟᴇᴅ"
+queue_empty_title: "<emoji id=\"5886366951067883092\">💤</emoji> ǫᴜᴇᴜᴇ ɪs ᴇᴍᴘᴛʏ"
+download_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴅᴏᴡɴʟᴏᴀᴅ ғᴀɪʟᴇᴅ"
 next_track_title: "<emoji id=\"5891249688933305846\">🎺</emoji> ɴᴇxᴛ ᴛʀᴀᴄᴋ"
 generic_processing_note: "ᴘʀᴏᴄᴇssɪɴɢ..."
-generic_error_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴇʀʀᴏʀ"
+generic_error_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴇʀʀᴏʀ"
 vc_ended_title: "<emoji id=\"5377377257356537351\">🌙</emoji> ᴠᴏɪᴄᴇ ᴄʜᴀᴛ ᴇɴᴅᴇᴅ"
 vc_ended_note:  "ǫᴜᴇᴜᴇ ᴄʟᴇᴀʀᴇᴅ — /play ᴛᴏ sᴛᴀʀᴛ ᴀɢᴀɪɴ."
 queue_finished_title: "<emoji id=\"5377377257356537351\">🌙</emoji> ǫᴜᴇᴜᴇ ғɪɴɪsʜᴇᴅ"
@@ -90,9 +90,9 @@ kv_processing_in: "ᴘʀᴏᴄᴇssɪɴɢ ɪɴ"
 # ── /play & /vplay ───────────────────────────────────────────────────────────────
 play_processing_media:      "<emoji id=\"5931621672846103580\">💫</emoji> ᴘʀᴏᴄᴇssɪɴɢ ᴍᴇᴅɪᴀ..."
 play_file_too_large_title:  "<emoji id=\"5872829476143894491\">🚫</emoji> ғɪʟᴇ ᴛᴏᴏ ʟᴀʀɢᴇ"
-play_downloading_media:     "<emoji id=\"5927067268050587417\">🖥</emoji> ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ᴍᴇᴅɪᴀ..."
+play_downloading_media:     "<emoji id=\"5877318502947229960\">🖥</emoji> ᴅᴏᴡɴʟᴏᴀᴅɪɴɢ ᴍᴇᴅɪᴀ..."
 play_blocked_title:         "<emoji id=\"5872829476143894491\">🚫</emoji> ᴛʜɪs sᴏɴɢ ɪs ʙʟᴏᴄᴋᴇᴅ"
-play_cooldown_title:        "<emoji id=\"5933863632889712003\">🕤</emoji> ᴄᴏᴏʟᴅᴏᴡɴ ᴀᴄᴛɪᴠᴇ"
+play_cooldown_title:        "<emoji id=\"5778550614669660455\">🕤</emoji> ᴄᴏᴏʟᴅᴏᴡɴ ᴀᴄᴛɪᴠᴇ"
 play_usage_title:           "<emoji id=\"5877495434124988415\">📎</emoji> ᴜsᴀɢᴇ"
 play_usage_play_val:        "<code>/play song name</code>"
 play_usage_or_val:          "<code>/play youtube url</code>"
@@ -103,12 +103,12 @@ play_assistant_banned_title:  "<emoji id=\"5872829476143894491\">🚫</emoji> �
 play_assistant_banned_note:   "ᴘʟᴇᴀsᴇ ᴜɴʙᴀɴ ᴀssɪsᴛᴀɴᴛ ᴀɴᴅ ᴛʀʏ ᴀɢᴀɪɴ"
 play_assistant_joining_title: "<emoji id=\"5931621672846103580\">💫</emoji> ᴀssɪsᴛᴀɴᴛ ɪs ᴊᴏɪɴɪɴɢ ᴛʜᴇ ɢʀᴏᴜᴘ..."
 play_assistant_joined_title:  "<emoji id=\"5776375003280838798\">✅</emoji> ᴀssɪsᴛᴀɴᴛ ʜᴀs ᴊᴏɪɴᴇᴅ"
-play_search_failed_title:   "<emoji id=\"5116508099213001597\">🚨</emoji> sᴇᴀʀᴄʜ ғᴀɪʟᴇᴅ"
-play_playlist_empty_title:  "<emoji id=\"5413390588198265552\">💤</emoji> ᴘʟᴀʏʟɪsᴛ ᴇᴍᴘᴛʏ"
-play_playlist_added_title:  "<emoji id=\"5226731292334235524\">🎁</emoji> ᴘʟᴀʏʟɪsᴛ ᴀᴅᴅᴇᴅ"
+play_search_failed_title:   "<emoji id=\"5274099962655816924\">🚨</emoji> sᴇᴀʀᴄʜ ғᴀɪʟᴇᴅ"
+play_playlist_empty_title:  "<emoji id=\"5886366951067883092\">💤</emoji> ᴘʟᴀʏʟɪsᴛ ᴇᴍᴘᴛʏ"
+play_playlist_added_title:  "<emoji id=\"5963213811597970978\">🎁</emoji> ᴘʟᴀʏʟɪsᴛ ᴀᴅᴅᴇᴅ"
 play_song_not_found_title:  "<emoji id=\"5872829476143894491\">🚫</emoji> sᴏɴɢ ɴᴏᴛ ғᴏᴜɴᴅ"
-play_song_too_long_title:   "<emoji id=\"5933863632889712003\">🕤</emoji> sᴏɴɢ ᴛᴏᴏ ʟᴏɴɢ"
-play_added_queue_title:     "<emoji id=\"5226731292334235524\">🎁</emoji> ᴀᴅᴅᴇᴅ ᴛᴏ ǫᴜᴇᴜᴇ"
+play_song_too_long_title:   "<emoji id=\"5778550614669660455\">🕤</emoji> sᴏɴɢ ᴛᴏᴏ ʟᴏɴɢ"
+play_added_queue_title:     "<emoji id=\"5963213811597970978\">🎁</emoji> ᴀᴅᴅᴇᴅ ᴛᴏ ǫᴜᴇᴜᴇ"
 
 # ── /skip ─────────────────────────────────────────────────────────────────────
 skip_empty_note:      "ɴᴏ sᴏɴɢs ᴛᴏ sᴋɪᴘ."
@@ -127,10 +127,10 @@ reboot_note:  "ᴀʟʟ sᴛᴀᴛᴇs ʀᴇsᴇᴛ"
 # ── /pause & /resume ───────────────────────────────────────────────────────────
 pause_title:  "<emoji id=\"5377377257356537351\">🌙</emoji> sᴛʀᴇᴀᴍ ᴘᴀᴜsᴇᴅ"
 pause_note:   "ᴍᴜsɪᴄ ᴘʟᴀʏʙᴀᴄᴋ ᴛᴇᴍᴘᴏʀᴀʀɪʟʏ sᴛᴏᴘᴘᴇᴅ."
-pause_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴘᴀᴜsᴇ ғᴀɪʟᴇᴅ"
+pause_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴘᴀᴜsᴇ ғᴀɪʟᴇᴅ"
 resume_title: "<emoji id=\"5222148368955877900\">🔥</emoji> sᴛʀᴇᴀᴍ ʀᴇsᴜᴍᴇᴅ"
 resume_note:  "ᴍᴜsɪᴄ ᴘʟᴀʏʙᴀᴄᴋ ᴄᴏɴᴛɪɴᴜᴇᴅ."
-resume_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ʀᴇsᴜᴍᴇ ғᴀɪʟᴇᴅ"
+resume_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ʀᴇsᴜᴍᴇ ғᴀɪʟᴇᴅ"
 
 # ── /repo ──────────────────────────────────────────────────────────────────────
 repo_title: "<emoji id=\"5289862389552919154\">🦋</emoji> sʜɪᴢᴜᴍᴜsɪᴄ sᴏᴜʀᴄᴇ"
@@ -163,16 +163,16 @@ kv_pytgc:  "ᴘʏᴛɢᴄ"
 
 # ── /speedtest (owner-only diagnostic; only headline text localized) ───────────
 speedtest_starting: "<emoji id=\"5897607722295103204\">🧪</emoji> sᴛᴀʀᴛɪɴɢ sᴘᴇᴇᴅ ᴛᴇsᴛ, ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ..."
-speedtest_failed:   "<emoji id=\"5116508099213001597\">🚨</emoji> sᴘᴇᴇᴅᴛᴇsᴛ ғᴀɪʟᴇᴅ, ᴘʟᴇᴀsᴇ ᴛʀʏ ᴀɢᴀɪɴ"
-speedtest_title:    "<emoji id=\"5927067268050587417\">🖥</emoji> sᴘᴇᴇᴅᴛᴇsᴛ ʀᴇsᴜʟᴛs"
+speedtest_failed:   "<emoji id=\"5274099962655816924\">🚨</emoji> sᴘᴇᴇᴅᴛᴇsᴛ ғᴀɪʟᴇᴅ, ᴘʟᴇᴀsᴇ ᴛʀʏ ᴀɢᴀɪɴ"
+speedtest_title:    "<emoji id=\"5877318502947229960\">🖥</emoji> sᴘᴇᴇᴅᴛᴇsᴛ ʀᴇsᴜʟᴛs"
 
 # ── /stats (owner-only diagnostic; only headline text localized) ───────────────
 stats_fetching: "<emoji id=\"5931621672846103580\">💫</emoji> ғᴇᴛᴄʜɪɴɢ sᴛᴀᴛs, ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ..."
-stats_system_error_title: "<emoji id=\"5116508099213001597\">🚨</emoji> sʏsᴛᴇᴍ sᴛᴀᴛs ᴇʀʀᴏʀ"
-stats_title: "<emoji id=\"5927067268050587417\">🖥</emoji> sʜɪᴢᴜᴍᴜsɪᴄ sᴛᴀᴛs"
+stats_system_error_title: "<emoji id=\"5274099962655816924\">🚨</emoji> sʏsᴛᴇᴍ sᴛᴀᴛs ᴇʀʀᴏʀ"
+stats_title: "<emoji id=\"5877318502947229960\">🖥</emoji> sʜɪᴢᴜᴍᴜsɪᴄ sᴛᴀᴛs"
 
 # ── /broadcast, /gcast (owner-only) ────────────────────────────────────────────
-bc_already_running_title: "<emoji id=\"5933863632889712003\">🕤</emoji> ᴀ ʙʀᴏᴀᴅᴄᴀsᴛ ɪs ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ"
+bc_already_running_title: "<emoji id=\"5778550614669660455\">🕤</emoji> ᴀ ʙʀᴏᴀᴅᴄᴀsᴛ ɪs ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ"
 bc_already_running_note:  "ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ ғᴏʀ ɪᴛ ᴛᴏ ғɪɴɪsʜ."
 bc_usage_title: "<emoji id=\"5877495434124988415\">📎</emoji> ʀᴇᴘʟʏ ᴛᴏ ᴀ ᴍᴇssᴀɢᴇ ᴏʀ ᴘʀᴏᴠɪᴅᴇ ᴛᴇxᴛ"
 bc_usage_rows:
@@ -181,9 +181,9 @@ bc_usage_rows:
   - ["-nogroup", "sᴋɪᴘ ɢʀᴏᴜᴘs"]
   - ["-user", "ᴀʟsᴏ sᴇɴᴅ ᴛᴏ ᴘʀɪᴠᴀᴛᴇ ᴜsᴇʀs"]
 bc_headers_flag_effect: ["ғʟᴀɢ", "ᴇғғᴇᴄᴛ"]
-bc_no_targets_title: "<emoji id=\"5413390588198265552\">💤</emoji> ɴᴏ ᴛᴀʀɢᴇᴛs ғᴏᴜɴᴅ ɪɴ ʙʀᴏᴀᴅᴄᴀsᴛ ʟɪsᴛ"
+bc_no_targets_title: "<emoji id=\"5886366951067883092\">💤</emoji> ɴᴏ ᴛᴀʀɢᴇᴛs ғᴏᴜɴᴅ ɪɴ ʙʀᴏᴀᴅᴄᴀsᴛ ʟɪsᴛ"
 bc_started_title: "<emoji id=\"5985833664884250583\">📱</emoji> ʙʀᴏᴀᴅᴄᴀsᴛ sᴛᴀʀᴛᴇᴅ"
-bc_completed_title: "<emoji id=\"5927066550791048673\">🏁</emoji> ʙʀᴏᴀᴅᴄᴀsᴛ ᴄᴏᴍᴘʟᴇᴛᴇᴅ"
+bc_completed_title: "<emoji id=\"5771695636411847302\">🏁</emoji> ʙʀᴏᴀᴅᴄᴀsᴛ ᴄᴏᴍᴘʟᴇᴛᴇᴅ"
 kv_total: "ᴛᴏᴛᴀʟ"
 kv_groups: "ɢʀᴏᴜᴘs"
 kv_users: "ᴜsᴇʀs"
@@ -193,11 +193,11 @@ kv_pinned: "ᴘɪɴɴᴇᴅ"
 kv_failed: "ғᴀɪʟᴇᴅ"
 
 # ── /speed, /bass, /effect* ─────────────────────────────────────────────────────
-effects_no_song_title: "<emoji id=\"5413390588198265552\">💤</emoji> ɴᴏ sᴏɴɢ ɪs ᴄᴜʀʀᴇɴᴛʟʏ ᴘʟᴀʏɪɴɢ"
+effects_no_song_title: "<emoji id=\"5886366951067883092\">💤</emoji> ɴᴏ sᴏɴɢ ɪs ᴄᴜʀʀᴇɴᴛʟʏ ᴘʟᴀʏɪɴɢ"
 effects_applying_title: "<emoji id=\"5931621672846103580\">💫</emoji> ᴀᴘᴘʟʏɪɴɢ ᴇғғᴇᴄᴛs, ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ..."
-effects_resolve_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> sᴛʀᴇᴀᴍ ʀᴇsᴏʟᴠᴇ ғᴀɪʟᴇᴅ"
-effects_ffmpeg_error_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ғғᴍᴘᴇɢ ᴇʀʀᴏʀ"
-effects_playback_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴘʟᴀʏʙᴀᴄᴋ ғᴀɪʟᴇᴅ"
+effects_resolve_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> sᴛʀᴇᴀᴍ ʀᴇsᴏʟᴠᴇ ғᴀɪʟᴇᴅ"
+effects_ffmpeg_error_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ғғᴍᴘᴇɢ ᴇʀʀᴏʀ"
+effects_playback_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴘʟᴀʏʙᴀᴄᴋ ғᴀɪʟᴇᴅ"
 effects_applied_title: "<emoji id=\"5776375003280838798\">✅</emoji> ᴇғғᴇᴄᴛs ᴀᴘᴘʟɪᴇᴅ"
 effects_speed_normal_label: "ɴᴏʀᴍᴀʟ (1.0x)"
 effects_bass_off_label: "ᴏғғ"
@@ -231,13 +231,13 @@ kv_command: "ᴄᴏᴍᴍᴀɴᴅ"
 kv_description: "ᴅᴇsᴄʀɪᴘᴛɪᴏɴ"
 
 # ── /seek & /seekback ────────────────────────────────────────────────────────
-seek_no_song_title: "<emoji id=\"5413390588198265552\">💤</emoji> ɴᴏ sᴏɴɢ ɪs ᴄᴜʀʀᴇɴᴛʟʏ ᴘʟᴀʏɪɴɢ"
+seek_no_song_title: "<emoji id=\"5886366951067883092\">💤</emoji> ɴᴏ sᴏɴɢ ɪs ᴄᴜʀʀᴇɴᴛʟʏ ᴘʟᴀʏɪɴɢ"
 seek_seeking_title: "<emoji id=\"5931621672846103580\">💫</emoji> sᴇᴇᴋɪɴɢ..."
-seek_failed_resolve_title: "<emoji id=\"5116508099213001597\">🚨</emoji> sᴇᴇᴋ ғᴀɪʟᴇᴅ — ᴄᴏᴜʟᴅ ɴᴏᴛ ʀᴇsᴏʟᴠᴇ sᴛʀᴇᴀᴍ"
-seek_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> sᴇᴇᴋ ғᴀɪʟᴇᴅ"
+seek_failed_resolve_title: "<emoji id=\"5274099962655816924\">🚨</emoji> sᴇᴇᴋ ғᴀɪʟᴇᴅ — ᴄᴏᴜʟᴅ ɴᴏᴛ ʀᴇsᴏʟᴠᴇ sᴛʀᴇᴀᴍ"
+seek_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> sᴇᴇᴋ ғᴀɪʟᴇᴅ"
 seek_invalid_seconds_title: "<emoji id=\"5877495434124988415\">📎</emoji> ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ ɴᴜᴍʙᴇʀ ᴏғ sᴇᴄᴏɴᴅs ɢʀᴇᴀᴛᴇʀ ᴛʜᴀɴ 0"
-seek_almost_finished_title: "<emoji id=\"5933863632889712003\">🕤</emoji> sᴏɴɢ ɪs ᴀʟᴍᴏsᴛ ғɪɴɪsʜᴇᴅ, ᴄᴀɴɴᴏᴛ sᴇᴇᴋ ғᴏʀᴡᴀʀᴅ"
-seek_too_far_title: "<emoji id=\"5933863632889712003\">🕤</emoji> ᴄᴀɴɴᴏᴛ sᴇᴇᴋ ᴛʜᴀᴛ ғᴀʀ ғᴏʀᴡᴀʀᴅ"
+seek_almost_finished_title: "<emoji id=\"5778550614669660455\">🕤</emoji> sᴏɴɢ ɪs ᴀʟᴍᴏsᴛ ғɪɴɪsʜᴇᴅ, ᴄᴀɴɴᴏᴛ sᴇᴇᴋ ғᴏʀᴡᴀʀᴅ"
+seek_too_far_title: "<emoji id=\"5778550614669660455\">🕤</emoji> ᴄᴀɴɴᴏᴛ sᴇᴇᴋ ᴛʜᴀᴛ ғᴀʀ ғᴏʀᴡᴀʀᴅ"
 seek_usage_title: "<emoji id=\"5877495434124988415\">📎</emoji> sᴇᴇᴋ ᴜsᴀɢᴇ"
 seek_usage_rows:
   - ["/seek 30", "ғᴏʀᴡᴀʀᴅ 30 sᴇᴄᴏɴᴅs"]
@@ -251,18 +251,18 @@ kv_seeked_to: "sᴇᴇᴋᴇᴅ ᴛᴏ"
 
 # ── core/player.py ──────────────────────────────────────────────────────────
 loading_title: "<emoji id=\"5931621672846103580\">💫</emoji> ʟᴏᴀᴅɪɴɢ..."
-vc_start_failed_server_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴠᴄ sᴛᴀʀᴛ ғᴀɪʟᴇᴅ (Telegram Server)"
+vc_start_failed_server_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴠᴄ sᴛᴀʀᴛ ғᴀɪʟᴇᴅ (Telegram Server)"
 vc_perm_missing_title: "<emoji id=\"5391034312759980875\">🥷</emoji> ᴠᴄ sᴛᴀʀᴛ ᴘᴇʀᴍɪssɪᴏɴ ᴍɪssɪɴɢ"
 vc_perm_missing_note: "ɢɪᴠᴇ ᴀssɪsᴛᴀɴᴛ » ᴍᴀɴᴀɢᴇ ᴠɪᴅᴇᴏ ᴄʜᴀᴛs, ᴀᴅᴍɪɴ ʀɪɢʜᴛs"
-vc_start_failed_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴠᴄ sᴛᴀʀᴛ ғᴀɪʟᴇᴅ"
-playback_failed_server_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴘʟᴀʏʙᴀᴄᴋ ғᴀɪʟᴇᴅ (Telegram Server)"
+vc_start_failed_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴠᴄ sᴛᴀʀᴛ ғᴀɪʟᴇᴅ"
+playback_failed_server_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴘʟᴀʏʙᴀᴄᴋ ғᴀɪʟᴇᴅ (Telegram Server)"
 playback_perm_missing_note: "ᴘʟᴇᴀsᴇ ɢɪᴠᴇ » ᴍᴀɴᴀɢᴇ ᴠɪᴅᴇᴏ ᴄʜᴀᴛs, ᴀᴅᴍɪɴ ʀɪɢʜᴛs · ᴀssɪsᴛᴀɴᴛ ᴍᴜsᴛ ʙᴇ ᴀᴅᴍɪɴ"
 
 # ── /gblock, /gunblock, /ublock, /uunblock, /blocklist (owner only) ──────────
 block_invalid_chat_id_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ɪɴᴠᴀʟɪᴅ ᴄʜᴀᴛ ɪᴅ"
 block_use_group_or_id_title: "<emoji id=\"5877495434124988415\">📎</emoji> ᴜsᴇ ɪɴ ᴀ ɢʀᴏᴜᴘ ᴏʀ ᴘʀᴏᴠɪᴅᴇ ᴀ ᴄʜᴀᴛ ɪᴅ"
 block_already_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ᴀʟʀᴇᴀᴅʏ ʙʟᴏᴄᴋᴇᴅ"
-block_not_blocked_title: "<emoji id=\"5929319480181132085\">🗿</emoji> ɴᴏᴛ ʙʟᴏᴄᴋᴇᴅ"
+block_not_blocked_title: "<emoji id=\"5924719252379537729\">🗿</emoji> ɴᴏᴛ ʙʟᴏᴄᴋᴇᴅ"
 block_group_blocked_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ɢʀᴏᴜᴘ ʙʟᴏᴄᴋᴇᴅ"
 block_group_blocked_note: "ɴᴏ ᴄᴏᴍᴍᴀɴᴅs ᴡɪʟʟ ᴡᴏʀᴋ ɪɴ ᴛʜɪs ɢʀᴏᴜᴘ ɴᴏᴡ."
 block_group_unblocked_title: "<emoji id=\"5776375003280838798\">✅</emoji> ɢʀᴏᴜᴘ ᴜɴʙʟᴏᴄᴋᴇᴅ"
@@ -288,7 +288,7 @@ kv_id: "ɪᴅ"
 
 # ── onboarding (private /start & help "go back") ───────────────────────────────
 onboarding_greeting: "<p><emoji id=\"5289862389552919154\">🦋</emoji> ʜᴇʏ <a href='tg://user?id={0}'>{1}</a>, ᴡᴇʟᴄᴏᴍᴇ ᴀʙᴏᴀʀᴅ!</p>"
-onboarding_intro: "<p>ɪ ᴀᴍ <b>{0}</b> — ᴀ ғᴀsᴛ &amp; ᴘᴏᴡᴇʀғᴜʟ ᴛᴇʟᴇɢʀᴀᴍ ᴍᴜsɪᴄ ᴘʟᴀʏᴇʀ ʙᴏᴛ ᴡɪᴛʜ sᴏᴍᴇ ᴀᴡᴇsᴏᴍᴇ ғᴇᴀᴛᴜʀᴇs.</p>"
+onboarding_intro: "<p><emoji id=\"5891249688933305846\">🎵</emoji> ɪ ᴀᴍ <b>{0}</b> <emoji id=\"5891249688933305846\">🎵</emoji> — ᴀ ғᴀsᴛ &amp; ᴘᴏᴡᴇʀғᴜʟ ᴛᴇʟᴇɢʀᴀᴍ ᴍᴜsɪᴄ ᴘʟᴀʏᴇʀ ʙᴏᴛ ᴡɪᴛʜ sᴏᴍᴇ ᴀᴡᴇsᴏᴍᴇ ғᴇᴀᴛᴜʀᴇs.</p>"
 onboarding_features_heading: "<emoji id=\"5222108309795908493\">✨</emoji> ᴋᴇʏ ғᴇᴀᴛᴜʀᴇs"
 onboarding_features_rows:
   - ["<emoji id=\"6007938409857815902\">🎧</emoji> sᴛʀᴇᴀᴍɪɴɢ", "ᴘʟᴀʏ ᴀᴜᴅɪᴏ &amp; ᴠɪᴅᴇᴏ ɪɴ ᴠᴏɪᴄᴇ ᴄʜᴀᴛs"]
@@ -298,12 +298,12 @@ onboarding_features_rows:
 onboarding_features_headers: ["ғᴇᴀᴛᴜʀᴇ", "ᴅᴇᴛᴀɪʟs"]
 onboarding_why_heading: "<emoji id=\"5222148368955877900\">🔥</emoji> ᴡʜʏ ᴄʜᴏᴏsᴇ ɪᴛ?"
 onboarding_why_body: "<p><emoji id=\"5222108309795908493\">✨</emoji> sɪᴍᴘʟᴇ sʟᴀsʜ ᴄᴏᴍᴍᴀɴᴅs, ɴᴏ sᴇᴛᴜᴘ ɴᴇᴇᴅᴇᴅ.</p><p><emoji id=\"6007938409857815902\">🎧</emoji> ᴄʟᴇᴀɴ, ʟᴏᴡ-ʟᴀɢ sᴛʀᴇᴀᴍɪɴɢ.</p><p><emoji id=\"5877495434124988415\">📎</emoji> ᴄʟɪᴄᴋ ʜᴇʟᴘ ʙᴇʟᴏᴡ ғᴏʀ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅs.</p>"
-onboarding_powered_by: "ᴘᴏᴡᴇʀᴇᴅ ʙʏ » <a href='https://t.me/PBXCHATS'>sʜɪᴢᴜ-ᴍᴜsɪᴄ™</a>"
+onboarding_powered_by: "<emoji id=\"5915480455603295660\">🎶</emoji> ᴘᴏᴡᴇʀᴇᴅ ʙʏ » <a href='https://t.me/PBXCHATS'>sʜɪᴢᴜ-ᴍᴜsɪᴄ™</a>"
 
 # ── /start in a group ───────────────────────────────────────────────────────────
-group_thanks_title: "<emoji id=\"5202087689112790102\">❤️</emoji> ʜᴇʏ {0}, ᴛʜɪs ɪs {1}"
+group_thanks_title: "<emoji id=\"5992453811510186287\">❤️</emoji> ʜᴇʏ {0}, ᴛʜɪs ɪs {1}"
 group_thanks_note: "ᴛʜᴀɴᴋs ғᴏʀ ᴀᴅᴅɪɴɢ ᴍᴇ ɪɴ {0}. {1} ᴄᴀɴ ɴᴏᴡ ᴘʟᴀʏ sᴏɴɢs ʜᴇʀᴇ."
-group_admin_request_title: "<emoji id=\"5202087689112790102\">❤️</emoji> ᴛʜᴀɴᴋs ғᴏʀ ᴀᴅᴅɪɴɢ ᴍᴇ!"
+group_admin_request_title: "<emoji id=\"5992453811510186287\">❤️</emoji> ᴛʜᴀɴᴋs ғᴏʀ ᴀᴅᴅɪɴɢ ᴍᴇ!"
 group_admin_request_note1: "<p>ᴘʟᴇᴀsᴇ ᴍᴀᴋᴇ ᴍᴇ ᴀɴ ᴀᴅᴍɪɴ ᴡɪᴛʜ ᴛʜᴇsᴇ ᴘᴇʀᴍɪssɪᴏɴs:</p><p>• ᴅᴇʟᴇᴛᴇ ᴍᴇssᴀɢᴇs<br>• ᴍᴀɴᴀɢᴇ ᴠɪᴅᴇᴏ ᴄʜᴀᴛs<br>• ɪɴᴠɪᴛᴇ ᴜsᴇʀs</p>"
 group_admin_request_note2: "<emoji id=\"5872829476143894491\">🚫</emoji> ᴡɪᴛʜᴏᴜᴛ ᴀᴅᴍɪɴ ᴘᴇʀᴍs sᴏᴍᴇ ғᴇᴀᴛᴜʀᴇs ᴡᴏɴ'ᴛ ᴡᴏʀᴋ!"
 
@@ -515,7 +515,7 @@ logger_enabled_note: "sᴏɴɢ ᴘʟᴀʏᴇᴅ, ʙᴏᴛ sᴛᴀʀᴛᴇᴅ, ʙ
 logger_no_id_note: "ʙᴜᴛ LOGGER_ID ɪs ɴᴏᴛ sᴇᴛ, sᴏ ɴᴏᴛʜɪɴɢ ᴄᴀɴ ʙᴇ sᴇɴᴛ ʏᴇᴛ."
 logger_disabled_title: "<emoji id=\"5377377257356537351\">🌙</emoji> ʟᴏɢɢᴇʀ ᴅɪsᴀʙʟᴇᴅ"
 logger_disabled_note: "ɴᴏᴛʜɪɴɢ ᴡɪʟʟ ʙᴇ sᴇɴᴛ ᴛᴏ ᴛʜᴇ ʟᴏɢɢᴇʀ ɢʀᴏᴜᴘ ᴜɴᴛɪʟ ʏᴏᴜ ᴛᴜʀɴ ɪᴛ ᴏɴ ᴀɢᴀɪɴ."
-pl_nodb_title: "<emoji id=\"5116508099213001597\">🚨</emoji> ᴅᴀᴛᴀʙᴀsᴇ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ"
+pl_nodb_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴅᴀᴛᴀʙᴀsᴇ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ"
 pl_nodb_note: "ᴘʟᴀʏʟɪsᴛs ɴᴇᴇᴅ MᴏɴɢᴏDB, ᴡʜɪᴄʜ ɪs ɴᴏᴛ ᴄᴏɴɴᴇᴄᴛᴇᴅ ʀɪɢʜᴛ ɴᴏᴡ."
 pl_bad_name_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ɪɴᴠᴀʟɪᴅ ᴘʟᴀʏʟɪsᴛ ɴᴀᴍᴇ"
 pl_bad_name_note: "ᴜsᴇ ᴏɴᴇ ᴡᴏʀᴅ: 1-20 ʟᴇᴛᴛᴇʀs, ɴᴜᴍʙᴇʀs, _ ᴏʀ -"
@@ -532,10 +532,10 @@ pl_not_found_note: "ʏᴏᴜ ʜᴀᴠᴇ ɴᴏ ᴘʟᴀʏʟɪsᴛ ɴᴀᴍᴇᴅ
 pl_add_usage_title: "<emoji id=\"5891249688933305846\">🎺</emoji> ᴀᴅᴅ ᴛᴏ ᴘʟᴀʏʟɪsᴛ"
 pl_add_usage_note: "/padd &lt;name&gt; &lt;song name or url&gt;\n/padd &lt;name&gt; — ᴀᴅᴅs ᴛʜᴇ sᴏɴɢ ᴛʜᴀᴛ ɪs ᴘʟᴀʏɪɴɢ ɴᴏᴡ"
 pl_searching_title: "<emoji id=\"5931621672846103580\">💫</emoji> sᴇᴀʀᴄʜɪɴɢ..."
-pl_added_title: "<emoji id=\"5226731292334235524\">🎁</emoji> ᴀᴅᴅᴇᴅ ᴛᴏ ᴘʟᴀʏʟɪsᴛ"
+pl_added_title: "<emoji id=\"5963213811597970978\">🎁</emoji> ᴀᴅᴅᴇᴅ ᴛᴏ ᴘʟᴀʏʟɪsᴛ"
 pl_full_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ᴘʟᴀʏʟɪsᴛ ɪs ғᴜʟʟ"
 pl_full_note: "ᴀ ᴘʟᴀʏʟɪsᴛ ᴄᴀɴ ʜᴏʟᴅ ᴜᴘ ᴛᴏ {0} sᴏɴɢs."
-pl_dupe_title: "<emoji id=\"5929319480181132085\">🗿</emoji> ɴᴏᴛʜɪɴɢ ɴᴇᴡ ᴛᴏ ᴀᴅᴅ"
+pl_dupe_title: "<emoji id=\"5924719252379537729\">🗿</emoji> ɴᴏᴛʜɪɴɢ ɴᴇᴡ ᴛᴏ ᴀᴅᴅ"
 pl_dupe_note: "ᴛʜᴀᴛ sᴏɴɢ ɪs ᴀʟʀᴇᴀᴅʏ ɪɴ <b>{0}</b>."
 pl_kv_playlist: "ᴘʟᴀʏʟɪsᴛ"
 pl_kv_added: "ᴀᴅᴅᴇᴅ"
@@ -546,10 +546,10 @@ pl_remove_usage_note: "/premove &lt;name&gt; &lt;number&gt; — ɢᴇᴛ ᴛʜ�
 pl_bad_index_title: "<emoji id=\"5872829476143894491\">🚫</emoji> ᴡʀᴏɴɢ sᴏɴɢ ɴᴜᴍʙᴇʀ"
 pl_bad_index_note: "ᴘɪᴄᴋ ᴀ ɴᴜᴍʙᴇʀ ʙᴇᴛᴡᴇᴇɴ 1 ᴀɴᴅ {0}."
 pl_removed_title: "<emoji id=\"5776375003280838798\">✅</emoji> ʀᴇᴍᴏᴠᴇᴅ ғʀᴏᴍ ᴘʟᴀʏʟɪsᴛ"
-pl_empty_title: "<emoji id=\"5413390588198265552\">💤</emoji> ᴘʟᴀʏʟɪsᴛ ɪs ᴇᴍᴘᴛʏ"
+pl_empty_title: "<emoji id=\"5886366951067883092\">💤</emoji> ᴘʟᴀʏʟɪsᴛ ɪs ᴇᴍᴘᴛʏ"
 pl_empty_note: "<b>{0}</b> ʜᴀs ɴᴏ sᴏɴɢs ʏᴇᴛ. ᴀᴅᴅ sᴏᴍᴇ: /padd {0} &lt;song&gt;"
 pl_view_title: "<emoji id=\"5891249688933305846\">🎺</emoji> ʏᴏᴜʀ ᴘʟᴀʏʟɪsᴛs"
-pl_view_empty_title: "<emoji id=\"5413390588198265552\">💤</emoji> ɴᴏ ᴘʟᴀʏʟɪsᴛs ʏᴇᴛ"
+pl_view_empty_title: "<emoji id=\"5886366951067883092\">💤</emoji> ɴᴏ ᴘʟᴀʏʟɪsᴛs ʏᴇᴛ"
 pl_view_empty_note: "ᴄʀᴇᴀᴛᴇ ᴏɴᴇ ᴡɪᴛʜ /pcreate &lt;name&gt;"
 pl_view_note: "/pview &lt;name&gt; — sᴇᴇ sᴏɴɢs  |  /pplay &lt;name&gt; — ᴘʟᴀʏ ɪᴛ"
 pl_songs_title: "<emoji id=\"5891249688933305846\">🎺</emoji> ᴘʟᴀʏʟɪsᴛ"
