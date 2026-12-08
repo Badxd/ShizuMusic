@@ -1,0 +1,62 @@
+# ═══════════════════════════════════════════════════════════════
+#  Temporary diagnostic command — /emojitest
+#  Sends the same custom-emoji IDs two different ways so you can
+#  see exactly which delivery path is losing the premium emoji.
+#  Delete this file once you're done debugging.
+# ═══════════════════════════════════════════════════════════════
+
+from pyrogram import filters
+from pyrogram.types import Message
+
+from ShizuMusic import bot
+from ShizuMusic.modules.block import user_allowed
+from nextgram import rich_heading, rich_send
+
+# A couple of your own IDs (from en.yml) + one widely-used "known good"
+# ID that is referenced directly in Telegram's own Bot API examples.
+_TEST_IDS = [
+    ("5368324170671202286", "👍", "known-good (Telegram's own example ID)"),
+    ("6007938409857815902", "🎧", "your now_playing_title id"),
+    ("5931621672846103580", "💫", "your loading_title id"),
+    ("5222148368955877900", "🔥", "your E_RESUME / onboarding_why id"),
+]
+
+
+@bot.on_message(filters.command("emojitest") & user_allowed)
+async def emojitest_cmd(client, message: Message) -> None:
+    chat_id = message.chat.id
+
+    # 1) PLAIN path — no <h*> / rich-only tags, so rich_send()
+    #    never calls send_rich_message(), it goes straight to the
+    #    normal client.send_message(parse_mode=HTML) path.
+    plain_lines = [
+        f'<emoji id="{eid}">{fallback}</emoji> — {label}'
+        for eid, fallback, label in _TEST_IDS
+    ]
+    await rich_send(
+        bot, chat_id,
+        "<b>PLAIN HTML test (no rich_heading):</b>\n" + "\n".join(plain_lines),
+    )
+
+    # 2) RICH path — wrapped in rich_heading(), which produces <h3>,
+    #    forcing rich_send() through send_rich_message() first
+    #    (the exact path now_playing_title / loading_title use).
+    rich_lines = [
+        f'<emoji id="{eid}">{fallback}</emoji> — {label}'
+        for eid, fallback, label in _TEST_IDS
+    ]
+    await rich_send(
+        bot, chat_id,
+        rich_heading("RICH (h3) test — same IDs:", level=3)
+        + "\n".join(rich_lines),
+    )
+
+    await rich_send(
+        bot, chat_id,
+        "If block 1 shows real glossy emoji but block 2 doesn't → "
+        "the bug is in the rich-message (send_rich_message) path, "
+        "not your emoji IDs.\n\n"
+        "If NEITHER block shows glossy emoji (just plain 👍🎧💫🔥) → "
+        "the IDs themselves (or PREMIUM_EMOJI / group sticker "
+        "permission) are the problem, not rich_heading.",
+    )
