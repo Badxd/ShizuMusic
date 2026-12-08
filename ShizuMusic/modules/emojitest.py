@@ -62,9 +62,21 @@ async def emojitest_cmd(client, message: Message) -> None:
     lang = chat_strings(chat_id)
     await rich_send(
         bot, chat_id,
-        f"<b>REAL lang-dict test (config.PREMIUM_EMOJI = {config.PREMIUM_EMOJI}):</b>\n"
-        + lang["now_playing_title"] + "\n"
-        + lang["loading_title"],
+        f"<b>REAL lang-dict test (config.PREMIUM_EMOJI = {config.PREMIUM_EMOJI}):</b>",
+    )
+    # exactly how core/player.py builds now_playing_title
+    await rich_send(bot, chat_id, rich_heading(lang["now_playing_title"], level=3))
+    # exactly how core/player.py builds loading_title
+    await rich_send(bot, chat_id, rich_heading(lang["loading_title"], level=3))
+
+    # raw repr, so we can see the EXACT string bytes in memory right now —
+    # catches duplicate-key / wrong-language / stale-cache issues at a glance.
+    import html as _html
+    await rich_send(
+        bot, chat_id,
+        "<b>raw repr (what's actually loaded right now):</b>\n"
+        f"<code>now_playing_title = {_html.escape(repr(lang['now_playing_title']))}</code>\n\n"
+        f"<code>loading_title = {_html.escape(repr(lang['loading_title']))}</code>",
     )
 
     await rich_send(
