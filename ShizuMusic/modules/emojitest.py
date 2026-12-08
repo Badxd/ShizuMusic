@@ -14,6 +14,40 @@ from ShizuMusic.modules.block import user_allowed
 from ShizuMusic.utils.language import chat_strings
 from nextgram import rich_heading, rich_send
 
+
+# ── /getemojiid ──────────────────────────────────────────────────────────────
+# Reply to ANY message containing the custom/premium emoji you actually want,
+# and this tells you its real id — so you can stop guessing/copying ids from
+# random lists and just grab the correct one yourself.
+@bot.on_message(filters.command("getemojiid") & user_allowed)
+async def getemojiid_cmd(client, message: Message) -> None:
+    target = message.reply_to_message
+    if not target:
+        await rich_send(
+            bot, message.chat.id,
+            "Reply to a message that CONTAINS the custom/premium emoji you "
+            "want the id of, then send /getemojiid again.",
+        )
+        return
+
+    found = []
+    for entity in (target.entities or []) + (target.caption_entities or []):
+        if entity.type.name == "CUSTOM_EMOJI" if hasattr(entity.type, "name") else str(entity.type) == "custom_emoji":
+            text_src = target.text or target.caption or ""
+            emoji_char = text_src[entity.offset: entity.offset + entity.length]
+            found.append((entity.custom_emoji_id, emoji_char))
+
+    if not found:
+        await rich_send(
+            bot, message.chat.id,
+            "No custom/premium emoji found in that message (it might be a "
+            "plain unicode emoji, which has no id to grab).",
+        )
+        return
+
+    lines = [f'<emoji id="{eid}">{ch}</emoji> → id = <code>{eid}</code>' for eid, ch in found]
+    await rich_send(bot, message.chat.id, "<b>Found:</b>\n" + "\n".join(lines))
+
 # A couple of your own IDs (from en.yml) + one widely-used "known good"
 # ID that is referenced directly in Telegram's own Bot API examples.
 _TEST_IDS = [
