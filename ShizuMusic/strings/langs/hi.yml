@@ -251,7 +251,7 @@ kv_duration: "⏱ अवधि"
 kv_seeked_to: "सीक किया गया"
 
 # ── core/player.py ──────────────────────────────────────────────────────────
-loading_title: "<emoji id=\"5931621672846103580\">💫</emoji> लोड हो रहा है..."
+loading_title: "<emoji id=\"5391034312759980875\">🔄</emoji> लोड हो रहा है..."
 vc_start_failed_server_title: "<emoji id=\"5274099962655816924\">🚨</emoji> वीसी शुरू करना विफल (Telegram Server)"
 vc_perm_missing_title: "<emoji id=\"5391034312759980875\">🥷</emoji> वीसी शुरू करने की अनुमति नहीं है"
 vc_perm_missing_note: "असिस्टेंट को दें » वीडियो चैट मैनेज करें, एडमिन अधिकार"

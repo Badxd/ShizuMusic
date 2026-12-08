@@ -251,7 +251,7 @@ kv_duration: "⏱ ਮਿਆਦ"
 kv_seeked_to: "ਸੀਕ ਕੀਤਾ ਗਿਆ"
 
 # ── core/player.py ──────────────────────────────────────────────────────────
-loading_title: "<emoji id=\"5931621672846103580\">💫</emoji> ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ..."
+loading_title: "<emoji id=\"5391034312759980875\">🔄</emoji> ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ..."
 vc_start_failed_server_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ਵੀਸੀ ਸ਼ੁਰੂ ਕਰਨਾ ਅਸਫਲ (Telegram Server)"
 vc_perm_missing_title: "<emoji id=\"5391034312759980875\">🥷</emoji> ਵੀਸੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ"
 vc_perm_missing_note: "ਅਸਿਸਟੈਂਟ ਨੂੰ ਦਿਓ » ਵੀਡੀਓ ਚੈਟ ਮੈਨੇਜ ਕਰੋ, ਐਡਮਿਨ ਅਧਿਕਾਰ"

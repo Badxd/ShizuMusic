@@ -250,7 +250,7 @@ kv_duration: "ᴅᴜʀᴀᴛɪᴏɴ"
 kv_seeked_to: "sᴇᴇᴋᴇᴅ ᴛᴏ"
 
 # ── core/player.py ──────────────────────────────────────────────────────────
-loading_title: "<emoji id=\"5931621672846103580\">💫</emoji> ʟᴏᴀᴅɪɴɢ..."
+loading_title: "<emoji id=\"5391034312759980875\">🔄</emoji> ʟᴏᴀᴅɪɴɢ..."
 vc_start_failed_server_title: "<emoji id=\"5274099962655816924\">🚨</emoji> ᴠᴄ sᴛᴀʀᴛ ғᴀɪʟᴇᴅ (Telegram Server)"
 vc_perm_missing_title: "<emoji id=\"5391034312759980875\">🥷</emoji> ᴠᴄ sᴛᴀʀᴛ ᴘᴇʀᴍɪssɪᴏɴ ᴍɪssɪɴɢ"
 vc_perm_missing_note: "ɢɪᴠᴇ ᴀssɪsᴛᴀɴᴛ » ᴍᴀɴᴀɢᴇ ᴠɪᴅᴇᴏ ᴄʜᴀᴛs, ᴀᴅᴍɪɴ ʀɪɢʜᴛs"
