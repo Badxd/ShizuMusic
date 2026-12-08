@@ -8,8 +8,10 @@
 from pyrogram import filters
 from pyrogram.types import Message
 
+import config
 from ShizuMusic import bot
 from ShizuMusic.modules.block import user_allowed
+from ShizuMusic.utils.language import chat_strings
 from nextgram import rich_heading, rich_send
 
 # A couple of your own IDs (from en.yml) + one widely-used "known good"
@@ -51,6 +53,20 @@ async def emojitest_cmd(client, message: Message) -> None:
         + "\n".join(rich_lines),
     )
 
+    # 3) REAL path — pulled straight from the loaded lang dict, exactly
+    #    like now_playing_title / loading_title do in core/player.py.
+    #    If PREMIUM_EMOJI is False on this deployment, _strip_premium_emoji()
+    #    already stripped the <emoji> tags out of this dict at startup —
+    #    this block will show PLAIN emoji even though blocks 1 and 2 above
+    #    show real glossy ones.
+    lang = chat_strings(chat_id)
+    await rich_send(
+        bot, chat_id,
+        f"<b>REAL lang-dict test (config.PREMIUM_EMOJI = {config.PREMIUM_EMOJI}):</b>\n"
+        + lang["now_playing_title"] + "\n"
+        + lang["loading_title"],
+    )
+
     await rich_send(
         bot, chat_id,
         "If block 1 shows real glossy emoji but block 2 doesn't → "
@@ -58,5 +74,8 @@ async def emojitest_cmd(client, message: Message) -> None:
         "not your emoji IDs.\n\n"
         "If NEITHER block shows glossy emoji (just plain 👍🎧💫🔥) → "
         "the IDs themselves (or PREMIUM_EMOJI / group sticker "
-        "permission) are the problem, not rich_heading.",
+        "permission) are the problem, not rich_heading.\n\n"
+        "If block 3 (REAL lang-dict) shows PLAIN emoji while blocks 1/2 "
+        "show glossy ones → config.PREMIUM_EMOJI is False on this "
+        "deployment's env vars — that's the fix needed.",
     )
