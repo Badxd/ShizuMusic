@@ -78,21 +78,48 @@ async def _send_start_rich(chat_id: int, variants: list):
     if send is None:
         LOGGER.error("[start] bot.send_rich_message missing — check nextgram install")
         return None
-    for label, html_text in variants:
+
+    # Log the real signature + how nextgram itself calls it (one time)
+    global _sig_logged
+    if not _sig_logged:
+        _sig_logged = True
+        import inspect
         try:
-            msg = await send(chat_id, html_text)
-            if label != "full":
-                LOGGER.warning(f"[start] rich /start sent as '{label}' (full version failed)")
-            return msg
-        except FloodWait as fw:
-            await asyncio.sleep(fw.value + 1)
-            try:
-                return await send(chat_id, html_text)
-            except Exception as e:
-                LOGGER.error(f"[start] rich '{label}' failed: {type(e).__name__}: {e}")
+            LOGGER.info(f"[start] send_rich_message signature: {inspect.signature(send)}")
         except Exception as e:
-            LOGGER.error(f"[start] rich '{label}' failed: {type(e).__name__}: {e}")
+            LOGGER.info(f"[start] signature unavailable: {e}")
+        try:
+            src = inspect.getsource(rich_send)
+            calls = [l.strip() for l in src.splitlines() if "send_rich_message" in l or "parse" in l.lower()]
+            LOGGER.info("[start] rich_send calls:\n" + "\n".join(calls[:15]))
+        except Exception as e:
+            LOGGER.info(f"[start] rich_send source unavailable: {e}")
+
+    # Different keyword names nextgram might use for the HTML text
+    call_styles = [
+        lambda h: send(chat_id=chat_id, text=h),
+        lambda h: send(chat_id=chat_id, html=h),
+        lambda h: send(chat_id=chat_id, content=h),
+        lambda h: send(chat_id=chat_id, message=h),
+    ]
+
+    for label, html_text in variants:
+        for i, call in enumerate(call_styles):
+            try:
+                msg = await call(html_text)
+                LOGGER.info(f"[start] rich '{label}' sent OK (call style {i})")
+                return msg
+            except FloodWait as fw:
+                await asyncio.sleep(fw.value + 1)
+            except TypeError as e:
+                # wrong keyword name -> try next style
+                LOGGER.debug(f"[start] style {i} TypeError: {e}")
+            except Exception as e:
+                LOGGER.error(f"[start] rich '{label}' style {i} failed: {type(e).__name__}: {e}")
     return None
+
+
+_sig_logged = False
 
 
 # ── /start ─────────────────────────────────────────────────────────────────────
