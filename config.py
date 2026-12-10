@@ -22,7 +22,18 @@ BOT_NAME         = os.getenv("BOT_NAME", "Shizu Music")
 BOT_LINK         = os.getenv("BOT_LINK", "https://t.me/ShizuMusicBot")
 UPDATES_CHANNEL  = os.getenv("UPDATES_CHANNEL", "https://t.me/PBX_UPDATE")
 SUPPORT_GROUP    = os.getenv("SUPPORT_GROUP", "https://t.me/PBXCHATS")
-LOGGER_ID        = int(os.getenv("LOGGER_ID", "0"))
+def _logger_target():
+    value = os.getenv("LOGGER_ID", "0").strip()
+    if not value:
+        return 0
+    if value.lstrip("-").isdigit():
+        return int(value)
+    if value.startswith(("https://t.me/", "http://t.me/")):
+        value = value.split("t.me/", 1)[1].strip("/")
+    return "@" + value.lstrip("@")
+
+
+LOGGER_ID = _logger_target()
 PING_IMG_URL     = os.getenv("PING_IMG_URL", "https://files.catbox.moe/ddzvc0.jpg",)
 SESSION_NAME     = os.getenv("SESSION_NAME", "ShizuMusic")
 PORT             = int(os.getenv("PORT", 10000))
