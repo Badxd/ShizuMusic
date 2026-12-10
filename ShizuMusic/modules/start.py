@@ -84,14 +84,17 @@ async def _send_start_rich(chat_id: int, variants: list):
     if not _sig_logged:
         _sig_logged = True
         import inspect
+        real = send
         try:
-            LOGGER.info(f"[start] send_rich_message signature: {inspect.signature(send)}")
+            real = inspect.signature(send).parameters["_orig"].default  # unwrap channel redirect
+        except Exception:
+            pass
+        try:
+            LOGGER.info(f"[start] REAL send_rich_message signature: {inspect.signature(real)}")
         except Exception as e:
             LOGGER.info(f"[start] signature unavailable: {e}")
         try:
-            src = inspect.getsource(rich_send)
-            calls = [l.strip() for l in src.splitlines() if "send_rich_message" in l or "parse" in l.lower()]
-            LOGGER.info("[start] rich_send calls:\n" + "\n".join(calls[:15]))
+            LOGGER.info("[start] FULL rich_send source:\n" + inspect.getsource(rich_send))
         except Exception as e:
             LOGGER.info(f"[start] rich_send source unavailable: {e}")
 
@@ -113,7 +116,7 @@ async def _send_start_rich(chat_id: int, variants: list):
                 await asyncio.sleep(fw.value + 1)
             except TypeError as e:
                 # wrong keyword name -> try next style
-                LOGGER.debug(f"[start] style {i} TypeError: {e}")
+                LOGGER.error(f"[start] style {i} TypeError: {e}")
             except Exception as e:
                 LOGGER.error(f"[start] rich '{label}' style {i} failed: {type(e).__name__}: {e}")
     return None
