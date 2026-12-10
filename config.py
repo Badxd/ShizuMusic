@@ -15,7 +15,12 @@ STRING_SESSION  = os.environ["STRING_SESSION"]
 MONGO_DB_URL    = os.environ["MONGO_DB_URL"]
 OWNER_ID        = int(os.environ["OWNER_ID"])
 
-OWNER_USER = os.getenv("OWNER_USER", "").strip().lstrip("@")
+# Owner username (no @). Used for the OWNER button instead of the user id.
+OWNER_USER = (
+    os.getenv("OWNER_USER", "").strip()
+    .replace("https://t.me/", "").replace("http://t.me/", "").replace("t.me/", "")
+    .lstrip("@").strip("/")
+)
 
 # ── Optional ──────────────────────────────────────────────────────────────────
 BOT_NAME         = os.getenv("BOT_NAME", "Shizu Music")

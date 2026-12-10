@@ -379,9 +379,12 @@ def make_admin_kb(bot_id: int, styled: bool = False, lang: Optional[dict] = None
     )
 
 
-def added_by_kb(user_id: int, user_name: str) -> InlineKeyboardMarkup:
+def added_by_kb(username: Optional[str], user_name: str) -> Optional[InlineKeyboardMarkup]:
+    """Button by @username only — user-id buttons fail on privacy settings."""
+    if not username:
+        return None
     return InlineKeyboardMarkup([[
-        InlineKeyboardButton(f"👤 {user_name}", user_id=user_id),
+        InlineKeyboardButton(f"👤 {user_name}", url=f"https://t.me/{username}"),
     ]])
 
 
