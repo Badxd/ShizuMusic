@@ -74,55 +74,34 @@ def _onboarding_body(lang: dict, uid: int, name: str) -> str:
 # This calls send_rich_message() directly, logs the REAL error, and tries
 # simpler versions (no image / no buttons) before giving up.
 async def _send_start_rich(chat_id: int, variants: list):
-    send = getattr(bot, "send_rich_message", None)
-    if send is None:
-        LOGGER.error("[start] bot.send_rich_message missing — check nextgram install")
+    """Send via send_rich_message() exactly like nextgram.rich_send does,
+    but LOG the real Telegram error instead of silently going plain."""
+    try:
+        from nextgram import _input_rich
+    except ImportError:
+        import nextgram as _ng
+        _input_rich = getattr(_ng, "_input_rich", None)
+    if _input_rich is None:
+        LOGGER.error("[start] nextgram._input_rich not found")
         return None
 
-    # Log the real signature + how nextgram itself calls it (one time)
-    global _sig_logged
-    if not _sig_logged:
-        _sig_logged = True
-        import inspect
-        real = send
-        try:
-            real = inspect.signature(send).parameters["_orig"].default  # unwrap channel redirect
-        except Exception:
-            pass
-        try:
-            LOGGER.info(f"[start] REAL send_rich_message signature: {inspect.signature(real)}")
-        except Exception as e:
-            LOGGER.info(f"[start] signature unavailable: {e}")
-        try:
-            LOGGER.info("[start] FULL rich_send source:\n" + inspect.getsource(rich_send))
-        except Exception as e:
-            LOGGER.info(f"[start] rich_send source unavailable: {e}")
-
-    # Different keyword names nextgram might use for the HTML text
-    call_styles = [
-        lambda h: send(chat_id=chat_id, text=h),
-        lambda h: send(chat_id=chat_id, html=h),
-        lambda h: send(chat_id=chat_id, content=h),
-        lambda h: send(chat_id=chat_id, message=h),
-    ]
-
     for label, html_text in variants:
-        for i, call in enumerate(call_styles):
+        for attempt in range(2):
             try:
-                msg = await call(html_text)
-                LOGGER.info(f"[start] rich '{label}' sent OK (call style {i})")
+                msg = await bot.send_rich_message(
+                    chat_id=chat_id,
+                    rich_message=_input_rich(html_text),
+                )
+                if label != "full":
+                    LOGGER.warning(f"[start] rich /start sent as '{label}' (full version failed)")
                 return msg
             except FloodWait as fw:
                 await asyncio.sleep(fw.value + 1)
-            except TypeError as e:
-                # wrong keyword name -> try next style
-                LOGGER.error(f"[start] style {i} TypeError: {e}")
+                continue
             except Exception as e:
-                LOGGER.error(f"[start] rich '{label}' style {i} failed: {type(e).__name__}: {e}")
+                LOGGER.error(f"[start] rich '{label}' failed: {type(e).__name__}: {e}")
+                break
     return None
-
-
-_sig_logged = False
 
 
 # ── /start ─────────────────────────────────────────────────────────────────────
