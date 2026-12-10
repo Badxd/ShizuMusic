@@ -148,6 +148,8 @@ if __name__ == "__main__":
 
     me = bot.get_me()
     LOGGER.info(f"Bot: @{me.username}")
+    if not os.getenv("BOT_LINK") and me.username:
+        config.BOT_LINK = f"https://t.me/{me.username}"
     import ShizuMusic
     from pytgcalls import PyTgCalls
     ShizuMusic.call_py = PyTgCalls(assistant)

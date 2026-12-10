@@ -37,6 +37,10 @@
       "description": "Your Telegram User ID",
       "required": true
     },
+    "OWNER_USER": {
+      "description": "Your Telegram username without @ (used for the OWNER button)",
+      "required": false
+    },
     "API_URL": {
       "description": "Optional download API base URL (your own API). Used as fallback when USE_COOKIES=True, or first when USE_COOKIES=False",
       "required": false
