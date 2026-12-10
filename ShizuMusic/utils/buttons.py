@@ -372,7 +372,7 @@ def make_admin_kb(bot_id: int, styled: bool = False, lang: Optional[dict] = None
     return _row(
         _url_btn(
             _lbl(lang, "btn_make_admin", "ᴍᴀᴋᴇ ᴍᴇ ᴀᴅᴍɪɴ"),
-            f"tg://user?id={bot_id}",
+            f"{config.BOT_LINK}?startgroup=true&admin=delete_messages+manage_video_chats+invite_users",
             "danger",
             E_ADMIN,
         ),
@@ -401,7 +401,7 @@ def start_private_kb(lang: Optional[dict] = None) -> str:
         + _row(_tg_btn(_lbl(lang, "btn_help", "ʜᴇʟᴘ & ᴄᴏᴍᴍᴀɴᴅs"), "show_help", random_style(), E_THUMB_ON))
         # 🥷 ᴏᴡɴᴇʀ 🥷  |  🦋 sᴏᴜʀᴄᴇ 🦋 (double)
         + _row(
-            _url_btn(_lbl(lang, "btn_owner", "ᴏᴡɴᴇʀ"), f"tg://user?id={config.OWNER_ID}", random_style(), E_OWNER),
+            *([_url_btn(_lbl(lang, "btn_owner", "ᴏᴡɴᴇʀ"), f"https://t.me/{config.OWNER_USER}", random_style(), E_OWNER)] if config.OWNER_USER else []),
             _url_btn(_lbl(lang, "btn_source_short", "sᴏᴜʀᴄᴇ"), "https://github.com/Badmunda05/ShizuMusic/fork", random_style(), E_SOURCE, E_SOURCE),
         )
         # 🌈 ʟᴀɴɢᴜᴀɢᴇ 🌈
