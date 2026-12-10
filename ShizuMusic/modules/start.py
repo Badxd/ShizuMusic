@@ -77,10 +77,9 @@ async def _send_start_rich(chat_id: int, variants: list):
     """Send via send_rich_message() exactly like nextgram.rich_send does,
     but LOG the real Telegram error instead of silently going plain."""
     try:
-        from nextgram import _input_rich
+        from nextgram.rich_ui import _input_rich
     except ImportError:
-        import nextgram as _ng
-        _input_rich = getattr(_ng, "_input_rich", None)
+        _input_rich = None
     if _input_rich is None:
         LOGGER.error("[start] nextgram._input_rich not found")
         return None
