@@ -449,12 +449,24 @@ async def play_song(
     content = _now_playing_content(song, lang, is_thumbnail_enabled(chat_id))
     kb = _now_playing_kb(0, total, chat_id, lang)
 
+    # Send the panel as a FRESH message instead of editing the "loading"
+    # message: Telegram shows custom/premium emoji on freshly sent rich
+    # messages, but edited ones come back with plain emoji.
+    pmsg = None
     try:
-        pmsg = await rich_edit(message, content + kb)
-        if pmsg is None:
-            pmsg = message
-    except Exception:
         pmsg = await rich_send(bot, chat_id, content + kb)
+    except Exception as e:
+        LOGGER.warning(f"[player] fresh now-playing send failed: {e}")
+    if pmsg is None:
+        try:
+            pmsg = await rich_edit(message, content + kb) or message
+        except Exception:
+            pmsg = message
+    else:
+        try:
+            await message.delete()
+        except Exception:
+            pass
 
     _panel_content[(chat_id, pmsg.id)] = content
     # channel play: the panel lives in the group but its buttons drive the channel VC
