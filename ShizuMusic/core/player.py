@@ -448,12 +448,7 @@ async def play_song(
     content = _now_playing_content(song, lang, is_thumbnail_enabled(chat_id))
     kb = _now_playing_kb(0, total, chat_id, lang)
 
-    try:
-        pmsg = await rich_edit(message, content + kb)
-        if pmsg is None:
-            pmsg = message
-    except Exception:
-        pmsg = await rich_send(bot, chat_id, content + kb)
+    pmsg = await _send_panel(chat_id, message, content + kb)
 
     _panel_content[(chat_id, pmsg.id)] = content
     # channel play: the panel lives in the group but its buttons drive the channel VC
@@ -493,6 +488,42 @@ async def play_song(
                 logger_content,
             )
         )
+
+
+async def _send_panel(chat_id: int, loading_msg, html_text: str):
+    """Send the now-playing panel as a fresh message and delete "Loading...".
+
+    nextgram's rich_edit/rich_send hide Telegram errors (debug log only), so
+    a bad panel used to leave "Loading..." stuck forever. Here the real
+    error is logged, then we fall back step by step so a panel ALWAYS shows.
+    """
+    pmsg = None
+    try:
+        from nextgram.rich_ui import _input_rich
+        pmsg = await bot.send_rich_message(chat_id=chat_id, rich_message=_input_rich(html_text))
+    except Exception as e:
+        LOGGER.error(f"[player] panel send failed: {type(e).__name__}: {e}")
+        # retry without premium emoji tags (bad emoji id is a common cause)
+        try:
+            import re as _re
+            plain = _re.sub(r'<(?:tg-)?emoji\b[^>]*>(.*?)</(?:tg-)?emoji>', r'\1', html_text, flags=_re.S)
+            pmsg = await bot.send_rich_message(chat_id=chat_id, rich_message=_input_rich(plain))
+            LOGGER.warning("[player] panel sent WITHOUT premium emoji (an emoji id is invalid)")
+        except Exception as e2:
+            LOGGER.error(f"[player] panel send (no emoji) failed: {type(e2).__name__}: {e2}")
+            try:
+                pmsg = await rich_send(bot, chat_id, html_text)   # nextgram plain fallback
+            except Exception as e3:
+                LOGGER.error(f"[player] panel fallback failed: {e3}")
+
+    if pmsg is None:
+        return loading_msg
+
+    try:
+        await loading_msg.delete()
+    except Exception:
+        pass
+    return pmsg
 
 
 async def _chat_name(chat_id: int, message=None) -> str:
