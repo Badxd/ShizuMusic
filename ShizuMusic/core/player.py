@@ -13,6 +13,7 @@
 # ═══════════════════════════════════════════════════════════════
 
 import asyncio
+import re
 import random
 import time
 
@@ -83,10 +84,18 @@ from ShizuMusic.utils.youtube import (
 # ─────────────────────────────────────────────
 
 
+_EMOJI_TAG = re.compile(r'<(?:tg-)?emoji\b[^>]*>(.*?)</(?:tg-)?emoji>', re.S)
+
+
+def _plain_emoji(html_text: str) -> str:
+    """Replace premium <emoji id=..>X</emoji> with the normal emoji X."""
+    return _EMOJI_TAG.sub(r"\1", html_text or "")
+
+
 def _now_playing_content(song: dict, lang: dict, show_thumb: bool = True) -> str:
     """Now-playing rich message content (thumbnail only if the chat has it ON)."""
 
-    return (
+    return _plain_emoji(
         rich_heading(
             lang["now_playing_title"],
             level=3
@@ -102,8 +111,8 @@ def _now_playing_content(song: dict, lang: dict, show_thumb: bool = True) -> str
 
 
 def _now_playing_kb(elapsed: float, total: float, chat_id=None, lang=None) -> str:
-    """Player buttons as rich HTML — append to the message content."""
-    return player_controls_kb(elapsed, total, chat_id, lang)
+    """Player buttons as rich HTML (normal emoji, no premium)."""
+    return _plain_emoji(player_controls_kb(elapsed, total, chat_id, lang))
 
 
 _panel_content: dict = {}
@@ -119,6 +128,7 @@ def get_panel_content(chat_id: int, message_id: int):
 
 
 _closed_panels: set = set()
+_current_panel: dict = {}   # vc chat id -> live panel message id
 
 
 def mark_panel_closed(chat_id: int, message_id: int) -> None:
@@ -133,27 +143,33 @@ async def _update_progress(
     total: float,
     content: str,
 ) -> None:
+    """Live progress bar: edits the panel every PROGRESS_INTERVAL seconds.
+    The panel uses normal emoji, so editing doesn't change how it looks."""
+    if not config.LIVE_PROGRESS:
+        return
+
+    from ShizuMusic.core.queue import peek_current
 
     while True:
+        await asyncio.sleep(config.PROGRESS_INTERVAL)
 
         if (chat_id, msg.id) in _closed_panels:
             _closed_panels.discard((chat_id, msg.id))
             break
+        if _current_panel.get(chat_id) != msg.id:   # new song started
+            break
+        if not peek_current(chat_id):               # stopped / queue ended
+            break
 
         elapsed = min(time.time() - start_t, total)
-        kb = _now_playing_kb(elapsed, total, chat_id, chat_strings(chat_id))
-
-        try:
-            await rich_edit(msg, content + kb)
-
-        except Exception as e:
-            if "MESSAGE_NOT_MODIFIED" not in str(e):
-                break
-
         if elapsed >= total:
             break
 
-        await asyncio.sleep(18)
+        kb = _now_playing_kb(elapsed, total, chat_id, chat_strings(chat_id))
+        try:
+            await rich_edit(msg, content + kb)
+        except Exception:
+            break
 
 
 # ─────────────────────────────────────────────
@@ -469,6 +485,7 @@ async def play_song(
             pass
 
     _panel_content[(chat_id, pmsg.id)] = content
+    _current_panel[chat_id] = pmsg.id
     # channel play: the panel lives in the group but its buttons drive the channel VC
     register_panel(pmsg.chat.id, pmsg.id, chat_id)
 
