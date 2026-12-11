@@ -194,21 +194,6 @@ def _lbl(lang: Optional[dict], key: str, default: str) -> str:
 def random_style() -> Optional[str]:
     return random.choice(["success", "danger", None])
 
-
-def _bar_style(elapsed: float, total: float) -> Optional[str]:
-    pct = int((elapsed / total) * 100) if total else 0
-    if pct <= 10:   return None
-    if pct < 20:    return "success"
-    if pct < 30:    return "danger"
-    if pct < 40:    return None
-    if pct < 50:    return "success"
-    if pct < 60:    return "danger"
-    if pct < 70:    return None
-    if pct < 80:    return "success"
-    if pct < 95:    return "danger"
-    return None
-
-
 def _row(*buttons: str) -> str:
     return "<tg-button-row>" + "".join(buttons) + "</tg-button-row>"
 
@@ -261,6 +246,37 @@ E_ADD          = "5222148368955877900"   # 🔥 add me baby
 # ═════════════════════════════════════════════════════════════════════════════
 # PLAYER CONTROLS
 # ═════════════════════════════════════════════════════════════════════════════
+def _bar_style(elapsed: float, total: float) -> Optional[str]:
+    pct = int((elapsed / total) * 100) if total else 0
+    if pct <= 10:
+        return None
+    if pct < 20:
+        return "success"
+    if pct < 30:
+        return "danger"
+    if pct < 40:
+        return None
+    if pct < 50:
+        return "success"
+    if pct < 60:
+        return "danger"
+    if pct < 70:
+        return None
+    if pct < 80:
+        return "success"
+    if pct < 95:
+        return "danger"
+    return None
+
+
+def _row(*buttons: str) -> str:
+    """One full-width row of buttons."""
+    return "<tg-button-row>" + "".join(buttons) + "</tg-button-row>"
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# PLAYER CONTROLS  (now-playing message + /seek result)
+# ═════════════════════════════════════════════════════════════════════════════
 def player_controls_kb(
     elapsed: float,
     total: float,
@@ -268,14 +284,13 @@ def player_controls_kb(
     lang: Optional[dict] = None,
 ) -> str:
     bar = progress_bar(elapsed, total)
-    # progress bar: 🎧 both sides
     html = (
-        _row(_tg_btn(rich_esc(bar), "noop", _bar_style(elapsed, total), E_HEADPHONES))
+        _row(_tg_btn(rich_esc(bar), "noop", _bar_style(elapsed, total), "5933749305155260825"))
         + _row(
-            _tg_btn("ʀᴇsᴜᴍᴇ", "resume", random_style(), E_RESUME),    # 🔥 ʀᴇsᴜᴍᴇ 🔥
-            _tg_btn("ᴘᴀᴜsᴇ", "pause", random_style(), E_PAUSE),       # 🌙 ᴘᴀᴜsᴇ 🌙
-            _tg_btn("sᴋɪᴘ", "skip", random_style(), E_SKIP),          # ⏩ sᴋɪᴘ ⏩
-            _tg_btn("ᴇɴᴅ", "stop", random_style(), E_STOP),           # 🚫 ᴇɴᴅ 🚫
+            _tg_btn("ʀᴇsᴜᴍᴇ", "resume", random_style(), "5926907555396718571"),
+            _tg_btn("ᴘᴀᴜsᴇ", "pause", random_style(), "5407085262675138025"),
+            _tg_btn("sᴋɪᴘ", "skip", random_style(), "5929509352095354418"),
+            _tg_btn("ᴇɴᴅ", "stop", random_style(), "5927022501606460935"),
         )
     )
 
@@ -302,17 +317,23 @@ def player_controls_kb(
     html += (
         _row(
             _tg_btn(
-                autoplay_label, "autoplay_toggle", random_style(),
-                E_AUTOPLAY_ON if autoplay_on else E_AUTOPLAY_OFF,
+                autoplay_label,
+                "autoplay_toggle",
+                random_style(),
+                "5084979757905347540" if autoplay_on else "5134202243486057363",
             ),
             _tg_btn(
-                thumb_label, "thumb_toggle", random_style(),
-                E_THUMB_ON if thumb_on else E_THUMB_OFF,
+                thumb_label,
+                "thumb_toggle",
+                random_style(),
+                "5219834485389927168" if thumb_on else "5407085262675138025",
             ),
         )
-        + _row(_tg_btn(close_label, "close_player", "danger", E_CLOSE))
+        + _row(_tg_btn(close_label, "close_player", "danger", "5122933683820430249"))
     )
     return html
+    
+
 
 
 def support_updates_pills(lang: Optional[dict] = None) -> str:
