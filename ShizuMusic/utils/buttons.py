@@ -289,7 +289,7 @@ def player_controls_kb(
         + _row(
             _tg_btn("ʀᴇsᴜᴍᴇ", "resume", random_style(), "5926907555396718571"),
             _tg_btn("ᴘᴀᴜsᴇ", "pause", random_style(), "5407085262675138025"),
-            _tg_btn("sᴋɪᴘ", "skip", random_style(), "5929509352095354418"),
+            _tg_btn("sᴋɪᴘ", "skip", random_style(), "5926907555396718571"),
             _tg_btn("ᴇɴᴅ", "stop", random_style(), "5927022501606460935"),
         )
     )
@@ -314,13 +314,19 @@ def player_controls_kb(
     )
     close_label = _t(lang, "btn_close", "⌯ ᴄʟᴏsᴇ ⌯")
 
+    # no emoji inside the label text (🔁 / 🖼) — just "• ᴀᴜᴛᴏᴘʟᴀʏ | ᴏғғ •"
+    import re as _re
+    _no_emoji = lambda t: _re.sub(r"^[^\w]+", "", t or "").strip()
+    autoplay_label = _no_emoji(autoplay_label)
+    thumb_label = _no_emoji(thumb_label)
+
     html += (
         _row(
             _tg_btn(
                 autoplay_label,
                 "autoplay_toggle",
                 random_style(),
-                "5084979757905347540" if autoplay_on else "5134202243486057363",
+                "5926907555396718571",
             ),
             _tg_btn(
                 thumb_label,
@@ -511,12 +517,4 @@ def language_kb(
             E_LANGUAGE,
             E_LANGUAGE if code == current else "",
         )
-        for code, name in languages_present.items()
-    ]
-    html = "".join(
-        _row(*buttons[i:i + row_width]) for i in range(0, len(buttons), row_width)
-    )
-    if show_home:
-        html += _row(_tg_btn(_lbl(lang, "btn_home", "⌯ ʜᴏᴍᴇ ⌯"), "go_back", random_style(), E_BACK))
-    html += _row(_tg_btn(_lbl(lang, "btn_close", "⌯ ᴄʟᴏsᴇ ⌯"), "close_help", "danger", E_CLOSE))
-    return html
+        for code, name in languages_present.items(
