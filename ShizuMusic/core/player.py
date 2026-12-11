@@ -13,6 +13,7 @@
 # ═══════════════════════════════════════════════════════════════
 
 import asyncio
+import re
 import random
 import time
 
@@ -83,10 +84,20 @@ from ShizuMusic.utils.youtube import (
 # ─────────────────────────────────────────────
 
 
+_EMOJI_TAG = re.compile(r'<(?:tg-)?emoji\b[^>]*>(.*?)</(?:tg-)?emoji>', re.S)
+
+
+def _plain_emoji(html_text: str) -> str:
+    """Premium <emoji id=..>X</emoji> -> normal X. The player panel uses only
+    normal emoji: an invalid premium id makes Telegram reject the whole
+    message (RICH_MESSAGE_EMOJI_INVALID), which also broke progress edits."""
+    return _EMOJI_TAG.sub(r"\1", html_text or "")
+
+
 def _now_playing_content(song: dict, lang: dict, show_thumb: bool = True) -> str:
     """Now-playing rich message content (thumbnail only if the chat has it ON)."""
 
-    return (
+    return _plain_emoji(
         rich_heading(
             lang["now_playing_title"],
             level=3
@@ -101,8 +112,8 @@ def _now_playing_content(song: dict, lang: dict, show_thumb: bool = True) -> str
 
 
 def _now_playing_kb(elapsed: float, total: float, chat_id=None, lang=None) -> str:
-    """Player buttons as rich HTML — append to the message content."""
-    return player_controls_kb(elapsed, total, chat_id, lang)
+    """Player buttons as rich HTML (normal emoji only)."""
+    return _plain_emoji(player_controls_kb(elapsed, total, chat_id, lang))
 
 
 _panel_content: dict = {}
