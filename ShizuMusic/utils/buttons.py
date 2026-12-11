@@ -517,5 +517,6 @@ def language_kb(
         _row(*buttons[i:i + row_width]) for i in range(0, len(buttons), row_width)
     )
     if show_home:
-        html += _row(_tg_btn(_lbl(lang, "btn_home", "⌯ ʜᴏᴍᴇ ⌯"), "go_back", random_style(), E_HOME))
+        html += _row(_tg_btn(_lbl(lang, "btn_home", "⌯ ʜᴏᴍᴇ ⌯"), "go_back", random_style(), E_BACK))
+    html += _row(_tg_btn(_lbl(lang, "btn_close", "⌯ ᴄʟᴏsᴇ ⌯"), "close_help", "danger", E_CLOSE))
     return html
