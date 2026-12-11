@@ -106,7 +106,6 @@ def _now_playing_content(song: dict, lang: dict, show_thumb: bool = True) -> str
             (lang["kv_duration"], rich_esc(song.get("duration", "?"))),
             (lang["kv_by"], rich_esc(song["requester"])),
         ])
-        + support_updates_pills(lang)
     )
 
 
