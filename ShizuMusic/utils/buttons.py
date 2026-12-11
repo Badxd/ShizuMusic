@@ -320,7 +320,7 @@ def player_controls_kb(
                 autoplay_label,
                 "autoplay_toggle",
                 random_style(),
-                "5084979757905347540" if autoplay_on else "5134202243486057363",
+                "5219834485389927168" if autoplay_on else "5407085262675138025",
             ),
             _tg_btn(
                 thumb_label,
