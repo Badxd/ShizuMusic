@@ -278,6 +278,22 @@ async def play_song(
         )
         return
 
+    if not song.get("duration_seconds"):
+        try:
+            proc = await asyncio.create_subprocess_exec("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", media_path, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+            try:
+                out, _ = await asyncio.wait_for(proc.communicate(), 10)
+            except asyncio.TimeoutError:
+                proc.kill()
+                await proc.wait()
+                raise
+            sec = int(float(out.strip()))
+            if sec > 0:
+                song["duration_seconds"] = sec
+                song["duration"] = f"{sec // 60}:{sec % 60:02d}"
+        except Exception as e:
+            LOGGER.warning(f"[duration] {e}")
+
     # ─────────────────────────────────────────
     # AUTO EFFECTS
     # ─────────────────────────────────────────

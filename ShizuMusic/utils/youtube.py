@@ -147,12 +147,14 @@ async def _download_via_api(video_id: str, video: bool) -> Optional[str]:
         return None
     path = os.path.join(DOWNLOAD_DIR, f"{video_id}.{'mp4' if video else 'mp3'}")
     tmp = path + ".part"
+    started = asyncio.get_running_loop().time()
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(
-                f"{API_URL}/download",
-                params={"url": video_id, "type": "video" if video else "audio", "api_key": API_KEY},
-                timeout=aiohttp.ClientTimeout(total=YT_STREAM_TIMEOUT),
+                f"{API_URL.rstrip(chr(47))}/download",
+                params={"url": video_id, "type": "video" if video else "audio"},
+                headers={"x-api-key": API_KEY},
+                timeout=aiohttp.ClientTimeout(total=120, connect=15, sock_read=30),
             ) as resp:
                 if resp.status != 200:
                     logger.warning(f"[api] Download failed: HTTP {resp.status}")
@@ -171,7 +173,7 @@ async def _download_via_api(video_id: str, video: bool) -> Optional[str]:
             _cleanup(tmp)
             return None
         os.replace(tmp, path)
-        logger.info(f"[api] Downloaded {video_id} ({size // 1024} KB)")
+        logger.info(f"[api] Downloaded {video_id} ({size // 1024} KB) in {asyncio.get_running_loop().time()-started:.2f}s")
         return path
     except Exception as e:
         logger.error(f"[api] download error: {e}")
@@ -234,7 +236,7 @@ async def _download_ytdlp(video_id: str, video: bool) -> Optional[str]:
             _cleanup(cookie_copy)
 
 
-async def _download(link: str, video: bool) -> Optional[str]:
+async def _download_impl(link: str, video: bool) -> Optional[str]:
     video_id = _extract_video_id(link)
     if not _ID_RE.match(video_id or ""):
         return None
@@ -246,7 +248,7 @@ async def _download(link: str, video: bool) -> Optional[str]:
 
     api_set = bool(API_URL and API_KEY)
 
-    if api_set and not USE_COOKIES:           # API first (fast start)
+    if api_set:           # API first (fast start)
         got = await _download_via_api(video_id, video)
         if got:
             return got
@@ -256,11 +258,43 @@ async def _download(link: str, video: bool) -> Optional[str]:
     if got:
         return got
 
-    if api_set and USE_COOKIES:               # cookies failed → API fallback
-        logger.info(f"[yt] yt-dlp failed, trying API for {video_id}")
-        return await _download_via_api(video_id, video)
     return None
 
+
+_download_jobs = {}
+_prefetch_slots = asyncio.Semaphore(2)
+_prefetch_tasks = set()
+
+async def _download(link: str, video: bool) -> Optional[str]:
+    vid = _extract_video_id(link)
+    if not _ID_RE.fullmatch(vid or ""):
+        return None
+    key = (vid, video)
+    task = _download_jobs.get(key)
+    if task is None:
+        task = asyncio.create_task(_download_impl(link, video))
+        _download_jobs[key] = task
+        task.add_done_callback(lambda t: _download_jobs.pop(key, None) if _download_jobs.get(key) is t else None)
+    return await asyncio.shield(task)
+
+async def prefetch_audio(link: str, video: bool = False):
+    async with _prefetch_slots:
+        return await _download(link, video)
+
+def schedule_queue_download(song: dict):
+    link = song.get("url") or ""
+    if not _ID_RE.fullmatch(_extract_video_id(link) or "") or len(_prefetch_tasks) >= 32:
+        return
+    async def run():
+        try:
+            path = await prefetch_audio(link, bool(song.get("video")))
+            if path:
+                logger.info("[queue-prefetch] ready %s", _extract_video_id(link))
+        except Exception as e:
+            logger.warning("[queue-prefetch] %s", e)
+    task = asyncio.get_running_loop().create_task(run())
+    _prefetch_tasks.add(task)
+    task.add_done_callback(_prefetch_tasks.discard)
 
 async def download_song(link: str) -> Optional[str]:
     """Download audio. Returns local file path or None on failure."""
