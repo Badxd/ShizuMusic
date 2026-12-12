@@ -281,14 +281,55 @@ async def prefetch_audio(link: str, video: bool = False):
     async with _prefetch_slots:
         return await _download(link, video)
 
+_warm_seen: dict[str, float] = {}
+_WARM_AGAIN_AFTER = 1800  # seconds: don't ask the API again for the same song this soon
+
+async def _warm_remote(video_id: str) -> None:
+    """Ask the API to cache a queued song (disk + Telegram channel + DB) in the background.
+
+    One short request that returns at once; the song is then ready when its turn
+    comes, and play time only reads the cache. The bot never streams the file here.
+    """
+    if not (API_URL and API_KEY):
+        return
+    now = asyncio.get_running_loop().time()
+    if now - _warm_seen.get(video_id, -_WARM_AGAIN_AFTER) < _WARM_AGAIN_AFTER:
+        return
+    _warm_seen[video_id] = now
+    base = API_URL.rstrip("/")
+    if base.endswith("/api"):  # same root as /download; /api is only for the autoplay routes
+        base = base[: -len("/api")]
+    try:
+        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)) as session:
+            async with session.get(
+                f"{base}/warm",
+                params={"url": video_id},
+                headers={"x-api-key": API_KEY},
+            ) as resp:
+                if resp.status in (200, 202):
+                    logger.info("[warm] %s -> %s", video_id, resp.status)
+                else:
+                    _warm_seen.pop(video_id, None)  # let a later queue try again
+                    logger.warning("[warm] %s failed: HTTP %s", video_id, resp.status)
+    except Exception as e:
+        _warm_seen.pop(video_id, None)
+        logger.warning("[warm] %s: %s", video_id, e)
+
 def schedule_queue_download(song: dict):
     link = song.get("url") or ""
-    if not _ID_RE.fullmatch(_extract_video_id(link) or "") or len(_prefetch_tasks) >= 32:
+    video_id = _extract_video_id(link) or ""
+    if not _ID_RE.fullmatch(video_id):
+        return
+    if not song.get("video") and API_URL and API_KEY:
+        asyncio.get_running_loop().create_task(_warm_remote(video_id))
+        return
+    if len(_prefetch_tasks) >= 32:
         return
     async def run():
         try:
             path = await prefetch_audio(link, bool(song.get("video")))
             if path:
+                song["file_path"] = path  # so it is deleted if the song is cleared, skipped or played
                 logger.info("[queue-prefetch] ready %s", _extract_video_id(link))
         except Exception as e:
             logger.warning("[queue-prefetch] %s", e)

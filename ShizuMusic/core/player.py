@@ -264,6 +264,8 @@ async def play_song(
             media_path = await resolve_video_stream(url)
         else:
             media_path = await resolve_stream(url)
+        # remember the local copy so it is deleted when the song ends or is skipped
+        song["file_path"] = media_path
 
     except Exception as e:
         try:
