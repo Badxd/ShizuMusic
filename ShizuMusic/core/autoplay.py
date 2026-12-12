@@ -244,6 +244,8 @@ async def _fill_buffer(chat_id: int, seed: dict):
         if any(b["id"] == c["id"] for b in buf):
             continue
         buf.append(c)
+        from ShizuMusic.utils.youtube import schedule_queue_download
+        schedule_queue_download({"url": c["id"]})
 
 
 def _start_fill(chat_id: int, seed: dict) -> "asyncio.Task":
