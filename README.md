@@ -3,7 +3,7 @@
 
 <img src="https://files.catbox.moe/f084wg.png" alt="ShizuMusic" width="100%">
 
-**First open-source Telegram VC music bot.**
+**Open-source Telegram voice chat music bot powered by Shizu YT API.**
 Fast • Smooth • Powerful — runs on Render, Koyeb, Railway, Heroku, Voroa & any VPS.
 
 Powered by [Pyrogram](https://github.com/pyrogram/pyrogram), [Py-TgCalls](https://github.com/pytgcalls/pytgcalls) & [Richgram](https://github.com/Badmunda05/nextgram)
@@ -17,10 +17,46 @@ Powered by [Pyrogram](https://github.com/pyrogram/pyrogram), [Py-TgCalls](https:
 
 ---
 
+## ⚡ Official Shizu YT API
+
+<div align="center">
+
+[![Shizu API](https://img.shields.io/badge/Shizu_API-api.shizu.live-6A5ACD?style=for-the-badge)](https://api.shizu.live)
+[![Get API Key](https://img.shields.io/badge/Get_API_Key-%40ShizuApiBot-0088CC?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ShizuApiBot)
+
+</div>
+
+ShizuMusic integrates with Shizu YT API for media downloads and related-song autoplay. Configure the API for the recommended API-first playback mode.
+
+1. Open [@ShizuApiBot](https://t.me/ShizuApiBot) on Telegram and press **Start**.
+2. Follow the bot instructions to obtain your personal API key.
+3. Add these variables to your `.env` or hosting provider's environment settings:
+
+```env
+API_URL=https://api.shizu.live
+API_KEY=YOUR_SHIZU_API_KEY
+USE_COOKIES=False
+```
+
+Use the base URL exactly as shown, without a trailing `/api` or `/download`. The API key is separate from your Telegram `BOT_TOKEN` and `API_HASH`.
+
+| Integration | Endpoint |
+|---|---|
+| Media download | `GET /download` |
+| Related-song autoplay | `GET /api/autoplay/next` |
+| Authentication | `x-api-key` header |
+
+Keep your API key, bot token, session string and MongoDB URL private. Never commit your real `.env` to GitHub. API availability, quotas and download speed depend on the service and upstream providers.
+
+---
+
 ## ✨ Features
 
 - 🎵 High quality VC audio & video streaming
-- 🔁 Queue system with auto-play
+- 🔁 Queue system with API-powered related-song autoplay
+- ⚡ Background audio prefetch for upcoming tracks and manual queues
+- ☁️ Shizu API integration with API-first download mode
+- 💾 Local audio preparation to reduce waiting between tracks
 - ⏯ Pause, resume, skip, stop & seek controls
 - 🎚 Speed and bass boost effects
 - 📂 Personal playlists
@@ -47,18 +83,20 @@ Voroa deploys straight from GitHub and uses this repo's `Dockerfile` automatical
 
 1. Fork this repo, then in Voroa connect GitHub → **New service** → pick the repo & branch.
 2. Service type: **Background worker** (or Web service — the built-in health server binds `0.0.0.0:$PORT` so both work).
-3. **Environment → paste `.env`** — copy everything from `sample.env` and fill in your values *before* the first deploy.
+3. **Environment → paste `.env`** — use the environment variables documented below and fill in your values *before* the first deploy.
 4. Deploy. Logs show up in the Voroa dashboard.
 
 ### 🖥️ VPS (Ubuntu 20.04+ / Debian 11+)
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y python3 python3-pip git ffmpeg screen
+sudo apt install -y python3 python3-pip python3-venv git ffmpeg screen
 
 git clone https://github.com/Badmunda05/ShizuMusic
 cd ShizuMusic
-pip3 install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
 nano .env                      # fill in the variables below
 screen -S shizu                # keep it running after closing terminal
@@ -82,6 +120,16 @@ STRING_SESSION=     # Pyrogram session of the assistant account
 MONGO_DB_URL=       # MongoDB connection string
 ```
 
+### Shizu API (recommended; required for API-powered autoplay)
+
+```env
+API_URL=https://api.shizu.live
+API_KEY=YOUR_SHIZU_API_KEY
+USE_COOKIES=False
+```
+
+Get your key from [@ShizuApiBot](https://t.me/ShizuApiBot). With `USE_COOKIES=False`, the download API is preferred; local yt-dlp may be used as a fallback.
+
 ### Optional
 
 ```env
@@ -92,9 +140,6 @@ SUPPORT_GROUP=      # support group link
 UPDATES_CHANNEL=    # updates channel link
 PING_IMG_URL=       # image shown in /ping
 SESSION_NAME=       # default: ShizuMusic
-API_URL=            # your download API base url (optional fallback)
-API_KEY=            # your download API key (optional)
-USE_COOKIES=        # True: cookies first, API fallback | False: API first (default False if API set, else True)
 COOKIES_URL=        # batbin.me cookie links, space separated (for yt-dlp)
 PORT=               # default: 10000 (Render / Koyeb / Voroa set it automatically)
 ```
@@ -103,12 +148,16 @@ PORT=               # default: 10000 (Render / Koyeb / Voroa set it automaticall
 
 | Get this | From |
 |---|---|
+| `API_KEY` | [@ShizuApiBot](https://t.me/ShizuApiBot) |
+| `API_URL` | [https://api.shizu.live](https://api.shizu.live) |
 | `API_ID` / `API_HASH` | [my.telegram.org](https://my.telegram.org) |
 | `BOT_TOKEN` | [@BotFather](https://t.me/BotFather) |
 | `STRING_SESSION` | [telegram.tools](https://telegram.tools/session-string-generator#pyrogram) |
 | `MONGO_DB_URL` | [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (free) |
 
 ---
+## 🎧 Bot Commands
+
 ### 🎧 Playback
 
 | Command | What it does |
@@ -123,6 +172,10 @@ PORT=               # default: 10000 (Render / Koyeb / Voroa set it automaticall
 | `/clear` | Clear the queue |
 | `/autoplay` | Auto-play related songs on/off |
 | `/thumbnail on` · `off` | Show or hide the song thumbnail |
+
+### File hosting
+
+Reply to a media file with `/tgm` or `/tm` to upload it to [ShizuBox](https://api.shizu.live/shizubox). No API key is needed. Maximum 50 MB; links are public.
 
 ### ⏩ Seek & Effects
 
