@@ -36,6 +36,5 @@ ALL_MODULES = [
     "playlist",
     "playforce",
     "channel",
-    "emojitest",
     "telegraph",
 ]
