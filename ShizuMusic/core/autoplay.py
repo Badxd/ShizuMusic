@@ -202,7 +202,7 @@ async def fetch_candidates(chat_id: int, seed: dict) -> List[dict]:
         for attempt in range(4):
             async with client.get(endpoint, params=params, headers={"x-api-key": config.API_KEY}) as response:
                 if response.status != 200:
-                    logger.warning("[AutoPlay] API HTTP %s", response.status)
+                    logger.warning("[AutoPlay] API HTTP %s: %s", response.status, (await response.text())[:200])
                     return []
                 data = await response.json()
             if not data.get("success"):
@@ -217,7 +217,7 @@ async def fetch_candidates(chat_id: int, seed: dict) -> List[dict]:
             params.pop("title", None)
             if not isinstance(cid, str) or not _YT_ID.fullmatch(cid) or not title:
                 continue
-            if cid == vid or _is_dup(chat_id, cid, title):
+            if cid == vid or _is_dup(chat_id, cid, title) or any(b["id"] == cid for b in _buffer.get(chat_id, [])):
                 continue
             if sec and (sec > config.MAX_DURATION_SECONDS):
                 continue
@@ -239,9 +239,13 @@ async def _fill_buffer(chat_id: int, seed: dict):
             cands = await fetch_candidates(chat_id, seed)
         except Exception as e:
             logger.warning(f"[AutoPlay] fetch failed: {e}")
+            await asyncio.sleep(1)
+            continue
+        if not is_autoplay(chat_id):
             return
-        if not cands or not is_autoplay(chat_id):  # nothing found / switched off
-            return
+        if not cands:
+            await asyncio.sleep(1)
+            continue
         buf = _buffer.setdefault(chat_id, [])
         for c in cands:
             if any(b["id"] == c["id"] for b in buf):
@@ -283,6 +287,10 @@ def schedule_prefetch(chat_id: int, track: Optional[dict]):
 
 def _pop_valid(chat_id: int) -> Optional[dict]:
     buf = _buffer.get(chat_id) or []
+    from ShizuMusic.utils.youtube import _cached
+    for i, c in enumerate(buf):
+        if not _is_dup(chat_id, c["id"], c["title"]) and _cached(c["id"], False):
+            return buf.pop(i)
     while buf:
         c = buf.pop(0)
         if not _is_dup(chat_id, c["id"], c["title"]):
@@ -312,6 +320,8 @@ async def autoplay_next(chat_id: int, last_track: Optional[dict]) -> bool:
                        and asyncio.get_running_loop().time() < deadline):
                     await asyncio.sleep(0.2)
                 item = _pop_valid(chat_id)
+            if get_queue(chat_id):
+                return True  # manual request arrived while waiting
             if not item or not is_autoplay(chat_id):
                 return False
             add_to_queue(chat_id, {
