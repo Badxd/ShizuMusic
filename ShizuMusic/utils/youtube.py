@@ -151,7 +151,7 @@ async def _download_via_api(video_id: str, video: bool) -> Optional[str]:
     try:
         async with aiohttp.ClientSession() as session:
             async with session.get(
-                f"{API_URL.rstrip(chr(47))}/download",
+                f"{API_URL.rstrip(chr(47)).removesuffix(chr(47) + 'api')}/download",
                 params={"url": video_id, "type": "video" if video else "audio"},
                 headers={"x-api-key": API_KEY},
                 timeout=aiohttp.ClientTimeout(total=120, connect=15, sock_read=30),
@@ -315,6 +315,23 @@ async def _warm_remote(video_id: str) -> None:
         _warm_seen.pop(video_id, None)
         logger.warning("[warm] %s: %s", video_id, e)
 
+def _prune_prefetch_cache():
+    import time
+    from ShizuMusic.core.queue import chat_queues
+    active = {_extract_video_id(t.get("url") or "") for q in chat_queues.values() for t in q}
+    active.update(k[0] for k in _download_jobs)
+    try:
+        for name in os.listdir(DOWNLOAD_DIR):
+            vid, ext = os.path.splitext(name)
+            if not _ID_RE.fullmatch(vid) or ext not in (".mp3", ".webm", ".mp4") or vid in active:
+                continue
+            path = os.path.join(DOWNLOAD_DIR, name)
+            if time.time() - os.path.getmtime(path) > 1800:
+                _cleanup(path)
+    except OSError:
+        pass
+
+
 def schedule_queue_download(song: dict):
     link = song.get("url") or ""
     video_id = _extract_video_id(link) or ""
@@ -322,14 +339,15 @@ def schedule_queue_download(song: dict):
         return
     if not song.get("video") and API_URL and API_KEY:
         asyncio.get_running_loop().create_task(_warm_remote(video_id))
-        return
+        # Also fetch actual bytes to the music bot, not just remote cache.
     if len(_prefetch_tasks) >= 32:
         return
+    _prune_prefetch_cache()
     async def run():
         try:
             path = await prefetch_audio(link, bool(song.get("video")))
             if path:
-                song["file_path"] = path  # so it is deleted if the song is cleared, skipped or played
+                # Playback owns cleanup; speculative jobs may be shared by chats.
                 logger.info("[queue-prefetch] ready %s", _extract_video_id(link))
         except Exception as e:
             logger.warning("[queue-prefetch] %s", e)
