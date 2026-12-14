@@ -84,7 +84,6 @@ async def telegraph_cmd(client, message: Message):
                         f"<b>Size:</b> {size / 1048576:.2f} MB\n\n<code>{html.escape(url)}</code>\n\n"
                         "Anyone with this link can access the file.",
                         parse_mode=ParseMode.HTML, reply_markup=InlineKeyboardMarkup(buttons),
-                        disable_web_page_preview=True,
                     )
             except Exception:
                 log.exception("ShizuBox command failed")
